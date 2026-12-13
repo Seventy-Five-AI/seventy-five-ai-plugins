@@ -1,0 +1,8 @@
+{
+  "name": "fhir-shorthand",
+  "version": "0.1.0",
+  "description": "Write and review FHIR profiles, extensions, ValueSets, CodeSystems and examples in FHIR Shorthand (FSH): compile with SUSHI, set up sushi-config.yaml and package dependencies such as US Core, run the HL7 IG Publisher, read its QA report and keep examples valid against their profiles",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT",
+  "keywords": ["fhir", "fsh", "sushi", "ig-publisher", "healthcare"]
+}

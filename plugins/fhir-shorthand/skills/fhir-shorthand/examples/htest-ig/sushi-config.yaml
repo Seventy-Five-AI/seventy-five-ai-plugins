@@ -1,0 +1,19 @@
+# Synthetic example project. Nothing here describes a real system.
+id: htest.example.fsh
+canonical: http://example.org/fhir/htest
+name: HtestExampleIG
+title: "HTEST Example IG (synthetic)"
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: CC0-1.0
+publisher:
+  name: Example Publisher
+  url: http://example.org
+dependencies:
+  hl7.fhir.us.core: 6.1.0
+menu:
+  Home: index.html
+  Artifacts: artifacts.html
