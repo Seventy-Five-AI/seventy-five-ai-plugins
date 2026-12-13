@@ -1,0 +1,7 @@
+{
+  "name": "smart-on-fhir",
+  "version": "0.1.0",
+  "description": "Build and review SMART on FHIR authorization: a skill for SMART App Launch 2.2 (EHR and standalone launch, PKCE, v2 scopes, launch context, refresh tokens) and SMART Backend Services (client_credentials with private_key_jwt, JWKS), plus a read-only review agent that checks an auth change for scope over-grant, missing PKCE or state, token storage, audience and issuer checks and refresh handling, with ranked findings at file:line and a fix",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
