@@ -1,0 +1,9 @@
+{
+  "name": "ccda-toolkit",
+  "version": "0.1.0",
+  "description": "C-CDA tools for Claude: summarise a document's type and sections, run structural checks (US Realm Header, required CCD sections, templateId and LOINC section code agreement, empty sections), and map problems, allergies, medications, results and vital signs to a FHIR R4 Bundle. Zero-dependency local server; synthetic samples only",
+  "author": {
+    "name": "Seventy-Five AI"
+  },
+  "license": "MIT"
+}
