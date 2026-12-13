@@ -1,0 +1,7 @@
+{
+  "name": "cds-hooks",
+  "version": "0.1.0",
+  "description": "Build and review CDS Hooks 2.0 services: discovery, patient-view / order-select / order-sign, prefetch templates, cards with suggestions and SMART app links, systemActions, the feedback endpoint and verification of the EHR's signed JWT, with a review checklist",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

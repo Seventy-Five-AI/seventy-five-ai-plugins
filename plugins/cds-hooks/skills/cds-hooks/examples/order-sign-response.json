@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "uuid": "2b0f6c3e-6a43-4f0e-9a51-6f3d2a1c0b11",
+      "summary": "NSAID ordered for a patient on warfarin: bleeding risk",
+      "detail": "Synthetic example card. The draft order for **ibuprofen** overlaps an active **warfarin** order. Consider an alternative analgesic.",
+      "indicator": "warning",
+      "source": {
+        "label": "HTEST Medication Safety (synthetic)",
+        "url": "https://cds.example.org/about"
+      },
+      "selectionBehavior": "at-most-one",
+      "suggestions": [
+        {
+          "label": "Replace ibuprofen with acetaminophen 500 mg",
+          "uuid": "8c1a7f0e-2d5b-4b8e-b3a4-1e9f6d2c7a22",
+          "isRecommended": true,
+          "actions": [
+            {
+              "type": "delete",
+              "description": "Remove the draft ibuprofen order",
+              "resourceId": "MedicationRequest/htest-mr-draft-1"
+            },
+            {
+              "type": "create",
+              "description": "Add a draft acetaminophen order",
+              "resource": {
+                "resourceType": "MedicationRequest",
+                "status": "draft",
+                "intent": "order",
+                "medicationCodeableConcept": { "text": "Acetaminophen 500 mg oral tablet (synthetic)" },
+                "subject": { "reference": "Patient/htest-pt-0001" },
+                "encounter": { "reference": "Encounter/htest-enc-01" }
+              }
+            }
+          ]
+        }
+      ],
+      "overrideReasons": [
+        {
+          "system": "https://cds.example.org/override-reasons",
+          "code": "benefit-outweighs-risk",
+          "display": "Benefit outweighs risk"
+        },
+        {
+          "system": "https://cds.example.org/override-reasons",
+          "code": "monitored",
+          "display": "Patient will be monitored"
+        }
+      ],
+      "links": [
+        {
+          "label": "Open HTEST anticoagulation planner",
+          "url": "https://app.example.org/launch",
+          "type": "smart",
+          "appContext": "{\"draftOrder\":\"MedicationRequest/htest-mr-draft-1\"}"
+        }
+      ]
+    }
+  ],
+  "systemActions": []
+}

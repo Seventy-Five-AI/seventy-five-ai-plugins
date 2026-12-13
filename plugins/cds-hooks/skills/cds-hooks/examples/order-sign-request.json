@@ -1,0 +1,53 @@
+{
+  "hook": "order-sign",
+  "hookInstance": "d1577c69-dfbe-44ad-ba6d-3e05e953b2ea",
+  "fhirServer": "https://ehr.example.org/fhir",
+  "fhirAuthorization": {
+    "access_token": "HTEST-not-a-real-token",
+    "token_type": "Bearer",
+    "expires_in": 300,
+    "scope": "patient/MedicationRequest.rs patient/Patient.r",
+    "subject": "htest-cds-client-id",
+    "patient": "htest-pt-0001"
+  },
+  "context": {
+    "userId": "PractitionerRole/htest-prr-01",
+    "patientId": "htest-pt-0001",
+    "encounterId": "htest-enc-01",
+    "draftOrders": {
+      "resourceType": "Bundle",
+      "type": "collection",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationRequest",
+            "id": "htest-mr-draft-1",
+            "status": "draft",
+            "intent": "order",
+            "medicationCodeableConcept": { "text": "Ibuprofen 800 mg oral tablet (synthetic)" },
+            "subject": { "reference": "Patient/htest-pt-0001" },
+            "encounter": { "reference": "Encounter/htest-enc-01" }
+          }
+        }
+      ]
+    }
+  },
+  "prefetch": {
+    "activeMeds": {
+      "resourceType": "Bundle",
+      "type": "searchset",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationRequest",
+            "id": "htest-mr-active-1",
+            "status": "active",
+            "intent": "order",
+            "medicationCodeableConcept": { "text": "Warfarin 5 mg oral tablet (synthetic)" },
+            "subject": { "reference": "Patient/htest-pt-0001" }
+          }
+        }
+      ]
+    }
+  }
+}

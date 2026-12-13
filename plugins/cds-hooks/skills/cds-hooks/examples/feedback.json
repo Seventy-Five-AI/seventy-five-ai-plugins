@@ -1,0 +1,17 @@
+{
+  "feedback": [
+    {
+      "card": "2b0f6c3e-6a43-4f0e-9a51-6f3d2a1c0b11",
+      "outcome": "overridden",
+      "overrideReason": {
+        "reason": {
+          "system": "https://cds.example.org/override-reasons",
+          "code": "monitored",
+          "display": "Patient will be monitored"
+        },
+        "userComment": "Synthetic comment"
+      },
+      "outcomeTimestamp": "2026-01-15T14:30:00Z"
+    }
+  ]
+}

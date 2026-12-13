@@ -1,0 +1,24 @@
+{
+  "services": [
+    {
+      "hook": "patient-view",
+      "title": "HTEST care gap reminder",
+      "description": "Synthetic example: shows open care gaps for the patient in context.",
+      "id": "htest-care-gaps",
+      "prefetch": {
+        "patient": "Patient/{{context.patientId}}",
+        "conditions": "Condition?patient={{context.patientId}}&clinical-status=active"
+      }
+    },
+    {
+      "hook": "order-sign",
+      "title": "HTEST NSAID and anticoagulant check",
+      "description": "Synthetic example: warns when an NSAID is signed for a patient on an anticoagulant.",
+      "id": "htest-nsaid-anticoag",
+      "prefetch": {
+        "activeMeds": "MedicationRequest?patient={{context.patientId}}&status=active"
+      },
+      "usageRequirements": "Needs patient/MedicationRequest.rs if the EHR does not send prefetch."
+    }
+  ]
+}
