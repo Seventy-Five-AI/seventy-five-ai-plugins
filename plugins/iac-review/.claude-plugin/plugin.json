@@ -1,0 +1,7 @@
+{
+  "name": "iac-review",
+  "version": "0.1.0",
+  "description": "A read-only review agent for Terraform, AWS CDK, CloudFormation, Pulumi and Kubernetes/Helm changes (and plan or cdk diff output): public storage, 0.0.0.0/0 ingress, unencrypted storage, wildcard IAM, no deletion protection or backups, stateful resources being replaced, single-AZ databases, missing tags, privileged pods, no resource limits; ranked findings with file:line and a fix",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
