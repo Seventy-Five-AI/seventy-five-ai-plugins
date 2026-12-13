@@ -26,6 +26,11 @@
       "name": "secret-safe",
       "source": "./plugins/secret-safe",
       "description": "Blocks shell commands that would print a secret into the conversation (secret-manager reads, cat of .env or key files, env dumps, echo of *_TOKEN/*_KEY variables) and steers Claude to resolve secrets at runtime"
+    },
+    {
+      "name": "status-band",
+      "source": "./plugins/status-band",
+      "description": "A compact band above the prompt with this session's subagents (running and finished) and the current repo's open pull requests with their check state"
     }
   ]
 }

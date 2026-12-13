@@ -1,0 +1,23 @@
+{
+  "name": "status-band",
+  "version": "0.1.0",
+  "description": "A compact band above the prompt with this session's subagents (running and finished) and the current repo's open pull requests with their check state",
+  "author": { "name": "Seventy-Five AI" },
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "userConfig": {
+    "prScope": {
+      "type": "string",
+      "title": "Pull requests to show",
+      "description": "mine: open PRs you authored in the current repo. all: every open PR in the repo. off: no PR row.",
+      "options": ["mine", "all", "off"],
+      "default": "mine"
+    },
+    "prRefreshSeconds": {
+      "type": "number",
+      "title": "PR refresh interval (seconds)",
+      "description": "How often to ask gh for the PR list. A turn's end also refreshes it, at most every 15 seconds.",
+      "default": 90
+    }
+  }
+}
