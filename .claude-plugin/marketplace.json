@@ -10,7 +10,7 @@
     {
       "name": "open-choices",
       "source": "./plugins/open-choices",
-      "description": "Shows the questions and decisions Claude leaves open as buttons above the prompt: pick an option or type your own answer"
+      "description": "Keeps the decisions Claude leaves open in a Decisions pane beside the chat until you answer them: pick or type a draft and send, or just answer in chat and it settles itself"
     },
     {
       "name": "phi-guard",
@@ -61,6 +61,11 @@
       "name": "onc-cert-tracker",
       "source": "./plugins/onc-cert-tracker",
       "description": "A skill that maps code, tests and docs to ONC Health IT Certification criteria (170.315 (b), (d), (g)(10) and the rest), lists missing evidence and writes an evidence checklist with file:line citations"
+    },
+    {
+      "name": "ops-runbooks",
+      "source": "./plugins/ops-runbooks",
+      "description": "Short operations skills for health IT: a blameless incident write-up with a PHI and breach-review gate, a change request with risk tier and rollback, a payer and EHR downtime playbook and a BAA checklist for a new vendor"
     }
   ]
 }

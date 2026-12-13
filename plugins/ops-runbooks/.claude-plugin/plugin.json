@@ -1,0 +1,7 @@
+{
+  "name": "ops-runbooks",
+  "version": "0.1.0",
+  "description": "Short operations skills for health IT teams: a blameless incident write-up with a PHI and breach-assessment gate, a change request with risk tier and rollback, a payer and EHR downtime playbook (declare, downtime procedures, recovery and reconciliation) and a BAA checklist for onboarding a new vendor",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
