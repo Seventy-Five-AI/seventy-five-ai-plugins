@@ -1,0 +1,7 @@
+{
+  "name": "fhir-bulk-data",
+  "version": "0.1.0",
+  "description": "Build and review FHIR Bulk Data Access ($export) servers and clients: system, Group and Patient kick-off, async status polling with Retry-After and X-Progress, the completion manifest, NDJSON output, _since/_type/_typeFilter, the error file, DELETE to cancel, requiresAccessToken and SMART Backend Services auth, plus a test checklist. Written against Bulk Data IG 3.0.0 (STU 3)",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
