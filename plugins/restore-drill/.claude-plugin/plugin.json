@@ -1,0 +1,7 @@
+{
+  "name": "restore-drill",
+  "version": "0.1.0",
+  "description": "Plan, run and record a backup restore test: pick the backup (RDS or Aurora snapshot or point-in-time, pg_dump, mysqldump, EBS snapshot), restore to an isolated target, verify row counts and checksums, measure RTO and RPO, tear down, and write an evidence record mapped to HIPAA 164.308(a)(7)(ii) and SOC 2 A1.3. Asks before every create and delete and never touches the source",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
