@@ -45,6 +45,10 @@ Loop IDs and segment positions were checked against public CMS companion guides:
 standard companion guides for [837P, 837I, 835 and 276/277](https://www.cms.gov/medicare/coding-billing/electronic-billing),
 the [HETS 270/271 companion guide](https://www.cms.gov/data-research/cms-information-technology/hipaa-eligibility-transaction-system)
 and the [esMD X12N 278 companion guide](https://www.cms.gov/files/document/esmd-x12n-278-companion-guide.pdf).
+The 837P line-level loops 2420B, 2420G and 2420H were checked against the
+[CMS 837P 4010A1 to 5010A1 comparison](https://www.cms.gov/files/document/professionalclaim4010a1to5010a1pdf),
+and the 271 loop 2115C against X12's public
+[RFI 2754](https://x12.org/resources/requests-for-interpretation/rfi-2754-271-iii-segment-repeat).
 Public examples are on [x12.org/examples](https://x12.org/examples).
 
 ## Samples
@@ -52,8 +56,11 @@ Public examples are on [x12.org/examples](https://x12.org/examples).
 `samples/` has one synthetic file per transaction (`270.x12` ... `837i.x12`). Every person,
 provider and identifier is fake: `HTEST` names and IDs, state `ZZ`, phone `555-01xx`, NPIs
 starting with 9 (real NPIs start with 1 or 2). Procedure and diagnosis codes are public HCPCS
-Level II and ICD-10-CM values; the 837I revenue code and facility type are bare values with no
-descriptions. The samples pass `x12_check` and are used by the tests.
+Level II and ICD-10-CM values. The samples pass `x12_check` and are used by the tests.
+
+The 837I sample carries two bare NUBC code values (revenue code `0450` and facility type `13`)
+with no descriptions. NUBC code sets are maintained and licensed by the National Uniform Billing
+Committee; no NUBC manual content is included in this plugin.
 
 ## Limits
 
