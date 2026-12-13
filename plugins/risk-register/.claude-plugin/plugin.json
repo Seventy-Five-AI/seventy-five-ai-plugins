@@ -1,0 +1,7 @@
+{
+  "name": "risk-register",
+  "version": "0.1.0",
+  "description": "A skill that builds and keeps a risk register in Markdown or CSV: a HIPAA security risk analysis (45 CFR 164.308(a)(1)(ii)(A)) for anything holding ePHI, or a general operational risk register for any company. Assets, threats, vulnerabilities, 5x5 likelihood x impact (1-25), existing controls, residual risk, treatment, owner and review date, with each score mapped to the HHS SRA Tool's Low / Moderate / High levels. Finds and updates an existing register first. A working aid, not legal advice",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

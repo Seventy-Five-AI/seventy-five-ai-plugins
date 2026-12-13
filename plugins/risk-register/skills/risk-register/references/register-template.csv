@@ -1,0 +1,1 @@
+risk_id,title,register_type,asset_ids,threat,vulnerability,existing_controls,inherent_likelihood,inherent_impact,inherent_score,residual_likelihood,residual_impact,residual_score,sra_level,treatment,treatment_plan,target_likelihood,target_impact,target_score,owner,due_date,status,review_date,last_reviewed,sra_section,cfr_ref,sources,notes
