@@ -1,0 +1,7 @@
+{
+  "name": "dependency-sweep",
+  "version": "0.1.0",
+  "description": "Batch dependency upgrades across a monorepo: list outdated packages per ecosystem, group patch and minor together and each major alone, read release notes for breaking changes, run official codemods, verify locally, and open one evidenced PR per group; takes over when Dependabot will not rebase",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
