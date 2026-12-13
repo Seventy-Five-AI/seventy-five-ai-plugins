@@ -1,0 +1,7 @@
+{
+  "name": "sop-builder",
+  "version": "0.1.0",
+  "description": "Write standard operating procedures for any team (clinic front desk, prior authorization intake, month-end close, customer onboarding, access requests, release day): purpose, scope, roles with RACI, numbered steps with decision points, exceptions and escalation, records kept, controls supported, version, owner, approval and review date; follows an existing SOP folder and format and keeps an SOP index that flags overdue reviews",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
