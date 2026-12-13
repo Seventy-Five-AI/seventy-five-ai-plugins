@@ -34,3 +34,7 @@ In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add 
 3. Run `claude plugin validate plugins/<name>` (and `claude plugin test plugins/<name>` for a mod with tests).
 
 A plugin can hold any of `skills/`, `agents/`, `commands/`, `hooks/` (including mod modules) and an `.mcp.json` for MCP servers.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
