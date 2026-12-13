@@ -16,6 +16,11 @@
       "name": "phi-guard",
       "source": "./plugins/phi-guard",
       "description": "Blocks tool calls that would send protected health information (SSNs, Medicare IDs, MRNs, dates of birth, patient names) out of your machine: issues, PRs, messages, web requests"
+    },
+    {
+      "name": "worktree-subagents",
+      "source": "./plugins/worktree-subagents",
+      "description": "Runs each git worktree's work in its own background subagent, refuses draft PRs, tells the agent what to do once a PR is open, and on session end pushes a worktree's branch and removes the clean worktree"
     }
   ]
 }

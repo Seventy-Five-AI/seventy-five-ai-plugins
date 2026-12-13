@@ -1,0 +1,15 @@
+{
+  "name": "worktree-subagents",
+  "version": "0.1.0",
+  "description": "Runs each git worktree's work in its own background subagent, refuses draft PRs, tells the agent what to do once a PR is open, and on session end pushes a worktree's branch and removes the clean worktree",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT",
+  "userConfig": {
+    "allowedRepos": {
+      "type": "string",
+      "title": "Repos to finish on session end",
+      "description": "Comma-separated owner/repo names whose worktrees are pushed and removed when a session in them ends. * means any repo. Empty turns the session-end step off.",
+      "default": ""
+    }
+  }
+}
