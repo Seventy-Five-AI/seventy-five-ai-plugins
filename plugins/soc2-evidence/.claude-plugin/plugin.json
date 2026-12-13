@@ -1,0 +1,7 @@
+{
+  "name": "soc2-evidence",
+  "version": "0.1.0",
+  "description": "A skill that maps a company's code, infrastructure and policies to the SOC 2 Trust Services Criteria (Security CC1-CC9 plus Availability, Confidentiality, Processing Integrity or Privacy as chosen), keeps an evidence checklist with owner, source, date and gap per criterion, and ranks the gaps. Working aid, not an audit",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
