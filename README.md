@@ -1,49 +1,505 @@
 # Seventy-Five AI plugins for Claude Code
 
-The `seventy-five-ai` marketplace: Claude Code plugins, skills, agents, mods and MCP servers from Seventy-Five AI.
+Free, open-source add-ons for Claude Code from Seventy-Five AI. Some guard your data, some help with healthcare work, and some smooth out everyday software work.
+
+## Contents
+
+- [Getting started](#getting-started)
+- [What the types mean](#what-the-types-mean)
+- [Plugins](#plugins)
+  - [Healthcare and compliance](#healthcare-and-compliance)
+  - [Security](#security)
+  - [Development workflow](#development-workflow)
+  - [Interface and productivity](#interface-and-productivity)
+- [Use with other AI tools](#use-with-other-ai-tools)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Getting started
+
+**What is this?** [Claude Code](https://code.claude.com/docs) is Anthropic's AI coding assistant. A *plugin* adds new abilities to it. A *marketplace* is a catalog of plugins you can install from. This repository is a marketplace named `seventy-five-ai`.
+
+### 1. Add the marketplace (once)
+
+In a Claude Code session, type:
+
+```
+/plugin marketplace add Seventy-Five-AI/seventy-five-ai-plugins
+```
+
+### 2. Install a plugin
+
+```
+/plugin install <name>@seventy-five-ai
+```
+
+For example, `/plugin install phi-guard@seventy-five-ai`. Replace `<name>` with any plugin name from the tables below.
+
+To browse instead, type `/plugin` and open the **Discover** tab. To pick who gets the plugin (just you, everyone on this repository, or you in this repository only), run `/plugin install <name>` without the `@seventy-five-ai` part and choose a scope in the details screen.
+
+**Shortcut:** you can add the marketplace and install in one step:
+
+```
+/plugin install <name> --marketplace Seventy-Five-AI/seventy-five-ai-plugins
+```
+
+**From your shell** (no session needed), the same commands start with `claude plugin`:
+
+```
+claude plugin marketplace add Seventy-Five-AI/seventy-five-ai-plugins
+claude plugin install <name>@seventy-five-ai
+```
+
+**In the desktop app:** click **+** next to the prompt box, then **Add plugins** (or **Plugins**, then **Browse plugins**). Add the marketplace `Seventy-Five-AI/seventy-five-ai-plugins` there. **In VS Code:** type `/plugins`, add the marketplace on the **Marketplaces** tab, then install from the **Plugins** tab.
+
+### 3. Change a plugin's settings
+
+Some plugins have options (listed in each plugin's README). Set them when you install, or later: type `/plugin`, open the **Installed** tab, select the plugin and choose **Configure options**.
+
+### Update or remove
+
+| To do this | In a session | In your shell |
+| --- | --- | --- |
+| Update one plugin | `/plugin`, **Installed** tab, select it, **Update now** | `claude plugin update <name>@seventy-five-ai` |
+| Update everything from this marketplace | `/plugin`, **Marketplaces** tab, select `seventy-five-ai`, **Update marketplace** | |
+| Turn a plugin off for now | `/plugin disable` (opens the panel) | `claude plugin disable <name>@seventy-five-ai` |
+| Turn it back on | `/plugin enable` | `claude plugin enable <name>@seventy-five-ai` |
+| Uninstall a plugin | `/plugin uninstall` | `claude plugin uninstall <name>@seventy-five-ai` |
+| Remove the marketplace | `/plugin marketplace remove seventy-five-ai` | `claude plugin marketplace remove seventy-five-ai` |
+
+Automatic updates are **off** by default for marketplaces like this one. To turn them on: `/plugin`, **Marketplaces** tab, select `seventy-five-ai`, turn auto-update on. Removing the marketplace can also uninstall the plugins you got from it.
+
+Full details: [Install and manage plugins](https://code.claude.com/docs/en/discover-plugins) in the Claude Code docs.
+
+## What the types mean
+
+| Type | In plain words |
+| --- | --- |
+| **Mod** | Changes how Claude Code itself looks or behaves: a panel beside the chat, a status line, or a check that runs before Claude uses a tool and can stop it. Claude Code only. |
+| **Skill** | A written playbook Claude reads when your request matches it, such as "write up this incident". It is a Markdown file (`SKILL.md`), so some other AI tools can use it too. |
+| **Agent** | A specialist helper Claude can hand a job to, with its own instructions and a limited set of tools. It works on its own and reports back. |
+| **MCP server** | A small program that gives the AI new tools, such as looking up a medical code. MCP (Model Context Protocol) is an open standard, so many AI apps can use it, not just Claude Code. |
 
 ## Plugins
 
-| Plugin | What it does |
+Click a plugin's name for its full README: what it does in detail, its options and its limits.
+
+### Healthcare and compliance
+
+For teams building or running health IT. None of these give legal, clinical or compliance advice, and none need real patient data.
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [phi-guard](plugins/phi-guard) | Stops Claude from sending patient details (SSNs, Medicare IDs, record numbers, birth dates, patient names) off your machine in issues, pull requests, messages or web requests. | Anyone using Claude near patient data | Mod | Claude Code only |
+| [hipaa-change-review](plugins/hipaa-change-review) | Reviews a code change for HIPAA-relevant mistakes, such as missing audit logs, patient data in logs or URLs, or unencrypted storage. Lists ranked findings, each with the file, line and a fix. Read-only. | Developers and reviewers on healthcare code | Agent | Claude Code; [usable as a prompt elsewhere](#agents-as-prompts) |
+| [fhir-toolkit](plugins/fhir-toolkit) | Checks FHIR R4 records for errors, converts HL7 v2 hospital messages (ADT, ORU) to FHIR, makes obviously fake test patients and searches a FHIR server (the public HAPI test server by default). | Developers working with health data formats | MCP server + Skill | Claude Code; [MCP apps](#mcp-servers-fhir-toolkit-and-terminology); [skill tools](#skills) |
+| [terminology](plugins/terminology) | Looks up medical codes from the official free sources: ICD-10-CM diagnoses, LOINC lab tests and RxNorm drugs. SNOMED CT and CPT only through a licensed server you set up. | Developers, analysts, coders | MCP server + Skill | Claude Code; [MCP apps](#mcp-servers-fhir-toolkit-and-terminology); [skill tools](#skills) |
+| [onc-cert-tracker](plugins/onc-cert-tracker) | Maps your code, tests and docs to the ONC Health IT Certification criteria (45 CFR 170.315), shows what evidence is missing and writes a checklist with file and line references. Tracks readiness; it does not certify. | Health IT product and compliance teams | Skill | Claude Code; [skill tools](#skills) |
+| [ops-runbooks](plugins/ops-runbooks) | Four short playbooks: a blameless incident write-up that flags possible breaches for your privacy officer, a change request with risk and rollback, an EHR and payer downtime plan, and a checklist for a vendor's business associate agreement (BAA). | Health IT operations, IT and compliance staff | Skill (4) | Claude Code; [skill tools](#skills) |
+
+Needs: fhir-toolkit and terminology need [Node.js](https://nodejs.org/) 18 or later. Nothing else to install.
+
+#### What you see
+
+All examples use made-up data.
+
+<details>
+<summary><strong>phi-guard</strong>: a blocked call</summary>
+
+Claude tries to open a GitHub issue whose text holds a birth date and a record number. You get a toast, and the call does not run:
+
+```text
+phi-guard blocked a Bash call: it held a medical record number, date of birth
+```
+
+Claude is told why, without the values being repeated:
+
+```text
+phi-guard blocked this Bash call: its arguments look like they hold protected health
+information (medical record number, date of birth). Do not repeat or quote the values.
+Remove them or replace them with clearly synthetic data, then try again. If this is a
+false positive, tell the user; only they can let it through, by typing /phi-guard allow.
+```
+
+</details>
+
+<details>
+<summary><strong>hipaa-change-review</strong>: a findings excerpt</summary>
+
+```text
+## HIPAA change review: branch feat/patient-export vs main, 6 files
+
+| # | Severity | Category      | Location                   | Finding                                              |
+|---|----------|---------------|----------------------------|------------------------------------------------------|
+| 1 | Critical | Authorization | src/api/patients.ts:42     | GET /patients/:id loads any patient with no care-team check |
+| 2 | High     | PHI in logs   | src/jobs/export.ts:88      | logger.info logs the whole patient record            |
+
+### 1. Patient lookup skips the care-team check (Critical, Authorization)
+Where: src/api/patients.ts:42
+Why it matters: any signed-in user can read any patient's record by changing the id.
+Fix: call requireCareTeamAccess(user, patientId) before the query, as the sibling routes do.
+```
+
+</details>
+
+<details>
+<summary><strong>fhir-toolkit</strong>: validating a resource</summary>
+
+You ask: "Is this Observation valid FHIR?" and paste one with `"status": "done"` and `"effectiveDateTime": "2024-13-01"`. Claude calls `fhir_validate`, which returns:
+
+```json
+{
+ "valid": false,
+ "issues": [
+  { "severity": "error", "path": "status",
+    "message": "Observation.status \"done\" is not one of: registered, preliminary, final, amended, corrected, cancelled, entered-in-error, unknown" },
+  { "severity": "error", "path": "effectiveDateTime",
+    "message": "\"2024-13-01\" is not a valid FHIR dateTime" }
+ ]
+}
+```
+
+</details>
+
+<details>
+<summary><strong>terminology</strong>: looking up a code</summary>
+
+You ask: "What is the ICD-10-CM code for type 2 diabetes with hyperglycemia?" Claude calls `icd10cm_search`, which returns:
+
+```json
+{
+ "system": "http://hl7.org/fhir/sid/icd-10-cm",
+ "total": 1,
+ "results": [
+  { "code": "E11.65", "display": "Type 2 diabetes mellitus with hyperglycemia" }
+ ]
+}
+```
+
+</details>
+
+<details>
+<summary><strong>onc-cert-tracker</strong>: a checklist excerpt</summary>
+
+```text
+### 170.315(d)(2) Auditable events and tamper-resistance
+
+| # | Requirement                              | Status  | Evidence                                               | Note                          |
+| - | ---------------------------------------- | ------- | ------------------------------------------------------ | ----------------------------- |
+| 1 | Record auditable events with all fields  | covered | src/audit/logger.ts:31, test audit.test.ts > logs read |                               |
+| 2 | Detect tampering                         | partial | src/audit/store.ts:12                                  | hash chain, no asserting test |
+| 3 | Disabling is role-restricted and audited | missing |                                                        | no event when logging stops   |
+
+Missing evidence
+- [ ] Add a test that altering a stored audit record is detected
+- [ ] Restrict who may disable audit logging and record when it happens
+```
+
+</details>
+
+### Security
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [secret-safe](plugins/secret-safe) | Stops Claude from running shell commands that would print a password, token or key into the chat (for example `cat .env` or `echo $GITHUB_TOKEN`), and shows it how to use the secret without printing it. | Anyone who lets Claude run commands | Mod | Claude Code only |
+
+See also [phi-guard](plugins/phi-guard) under Healthcare: it blocks patient data from leaving your machine.
+
+<details>
+<summary><strong>secret-safe</strong>: a blocked command</summary>
+
+Claude tries to run `cat .env`. You get a toast, and the command does not run:
+
+```text
+secret-safe blocked a command that would print the file .env
+```
+
+Claude is told how to use the secret without printing it:
+
+```text
+secret-safe blocked this command: it would print the file .env into the conversation.
+Do not print secret values, and do not try another command that prints them. Resolve
+them at runtime instead: ... read the variable from the environment inside the program
+that needs it, pipe the value straight into its consumer ... To check that a variable
+is set, print only that: test -n "$X" && echo set.
+```
+
+</details>
+
+### Development workflow
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [worktree-subagents](plugins/worktree-subagents) | Sends the work in each git worktree (a second working copy of a repository) to its own background helper, so your main chat stays free. Refuses draft pull requests. Can push and tidy up a worktree when its session ends (off until you turn it on). | Developers who run several tasks at once | Mod + Agent | Claude Code only |
+| [issue-linked-pr](plugins/issue-linked-pr) | Makes sure every pull request links an issue. A skill finds the right issue (or opens one) and fills in `Closes #N` or `Refs #N`. In repositories you opt in, a check refuses to open a pull request without that link. | Teams with an "every PR links an issue" rule | Skill + Mod | Claude Code; the skill also works in [skill tools](#skills) |
+| [ci-quota-aware](plugins/ci-quota-aware) | When hosted CI (such as GitHub Actions) refuses to run because of billing or quota, Claude stops waiting on it. It runs the same CI steps on your machine and reports exactly what passed. | Developers on repositories with CI | Skill | Claude Code; [skill tools](#skills) |
+
+Needs: issue-linked-pr and worktree-subagents use the [GitHub CLI](https://cli.github.com/) (`gh`). worktree-subagents' session-end step needs Node.js. ci-quota-aware needs Docker only for CI jobs that start services such as a database.
+
+#### What you see
+
+<details>
+<summary><strong>worktree-subagents</strong>: a draft pull request refused</summary>
+
+```text
+No draft PRs. Open a PR only when the work is ready: committed, verified locally, the
+linked issue in the body if the repository asks for one, its PR template filled. Then
+create it without --draft so it is ready for review. Not ready yet? Push the branch and
+leave the PR for later.
+```
+
+</details>
+
+<details>
+<summary><strong>issue-linked-pr</strong>: a pull request without an issue link refused</summary>
+
+```text
+issue-linked-pr: gh pr create was refused: its body links no issue. Every pull request
+in this repo links a GitHub issue. Find the issue this work belongs to (gh issue list
+--search "<words>" --state open, epics and tracking issues included); if none fits, open
+one from the repo's issue templates first. Then put the link on its own line in the PR
+body: "Closes #N" (or Fixes / Resolves) when this PR finishes the issue, "Refs #N" (or
+Part of #N) when it is one step of it. Never link an unrelated issue just to pass. The
+link-issue skill walks through this.
+```
+
+</details>
+
+<details>
+<summary><strong>ci-quota-aware</strong>: the verification report</summary>
+
+```text
+| Job              | Ran locally                                   | Result          | Notes                                          |
+| ---------------- | --------------------------------------------- | --------------- | ---------------------------------------------- |
+| `test (node 20)` | `npm ci && npm test`                          | pass, 412 tests | Node 20.11 local vs 20.x in CI                 |
+| `lint`           | `npm run lint`                                | pass            |                                                |
+| `integration`    | `docker run postgres:16`, `npm run test:int`  | pass            |                                                |
+| `codeql`         | not reproduced                                | n/a             | no local equivalent; scanner quota refused in CI |
+```
+
+</details>
+
+### Interface and productivity
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [open-choices](plugins/open-choices) | Collects the questions Claude leaves open in a Decisions pane beside the chat, so none get lost. Pick an option with one key, or answer in your own words and it ticks the decision off. | Anyone who works with Claude Code | Mod | Claude Code only |
+| [status-band](plugins/status-band) | Shows a small band above the prompt with your background helpers (running, done, failed) and the current repository's open pull requests with their check status. | Developers | Mod | Claude Code only |
+
+Needs: status-band's pull request row needs the GitHub CLI (`gh`), signed in. Without it, that row is simply hidden.
+
+#### What you see
+
+**open-choices**: the Decisions pane in the terminal, with nothing open and one settled decision.
+
+![The open-choices Decisions pane in Claude Code: a Decisions tab beside Diff and Memory, the header "75 SEVENTY-FIVE AI DECISIONS, nothing open", and one entry under Decided marked "picked in the pane"](media/open-decisions-panel.png)
+
+**status-band**: the band above the prompt.
+
+```text
+agents 2 running: build docs, fix tests · 3 done · 1 failed
+PRs #12 ✓  #15 ✗  #18 ●
+```
+
+`✓` all checks passed, `✗` a check failed, `●` checks still running.
+
+## Use with other AI tools
+
+Only some parts of these plugins work outside Claude Code. This section lists only what is genuinely compatible.
+
+| Part | Works outside Claude Code? |
 | --- | --- |
-| [open-choices](plugins/open-choices) | Keeps the decisions Claude leaves open in a branded Decisions pane beside the chat until they are settled: press a number to draft an answer and send the drafts together, or answer in your own words and the decision settles itself. Claude can resolve or drop decisions too. |
-| [phi-guard](plugins/phi-guard) | Blocks tool calls that would send protected health information out of your machine (issues, PRs, commit messages, web requests, messaging tools), and tells Claude to use synthetic data instead. |
-| [secret-safe](plugins/secret-safe) | Blocks shell commands that would print a secret into the conversation (secret-manager reads, `cat .env`, env dumps, `echo $GITHUB_TOKEN`) without tripping on text that only mentions them, and steers Claude to resolve secrets at runtime. |
-| [status-band](plugins/status-band) | A compact band above the prompt: this session's subagents (running, done, failed) and the current repo's open PRs with their check state, folding to one line beside other band rows and staying quiet when `gh` is not signed in. |
-| [ci-quota-aware](plugins/ci-quota-aware) | A skill that never blocks on hosted CI: treats GitHub Actions minutes/billing refusals and scanner quota as noise, reproduces the triggered jobs locally from the workflow or `Jenkinsfile` (Docker for services) and reports exactly what was verified. |
-| [issue-linked-pr](plugins/issue-linked-pr) | Every PR links an issue: a skill that finds the issue (or opens one from the repo's templates) and writes `Closes #N` / `Refs #N` into the PR template, plus a hook that refuses `gh pr create` without an issue link in repos you opt in. |
-| [hipaa-change-review](plugins/hipaa-change-review) | A read-only agent that reviews a diff for HIPAA-relevant defects: missing audit logging or authorization on PHI access, PHI in logs, errors, URLs or analytics, unencrypted storage or transport, open-ended retention and real-looking PHI in fixtures. Returns ranked findings with `file:line` and a fix. |
-| [fhir-toolkit](plugins/fhir-toolkit) | An MCP server and skill for FHIR R4: validate resources and Bundles, map HL7 v2 ADT and ORU^R01 messages to FHIR transaction Bundles, generate synthetic `HTEST`-tagged patients and run read-only searches against a configurable FHIR server (the public HAPI sandbox by default). No real patient data. |
-| [terminology](plugins/terminology) | An MCP server and skill for medical code lookups: ICD-10-CM and LOINC from NLM Clinical Tables and RxNorm from NLM RxNav, all free and public. SNOMED CT and CPT only through a FHIR terminology server you configure after confirming your license; nothing licensed is bundled. |
-| [onc-cert-tracker](plugins/onc-cert-tracker) | A skill that maps a health IT codebase to ONC certification criteria (45 CFR 170.315: (b) care coordination, (d) privacy and security, (g)(10) standardized API and the rest), grades each requirement with `file:line` evidence, lists what is missing and writes an evidence checklist. Readiness tracking, not certification. |
-| [ops-runbooks](plugins/ops-runbooks) | Four short ops skills for health IT teams: a blameless incident write-up with a PHI gate that routes possible breaches to the privacy officer, a change request with risk tier, PHI impact and rollback, a payer and EHR downtime playbook (declare, downtime procedures, recover and reconcile) and a BAA checklist for a new vendor graded against 45 CFR 164.504(e). |
-| [worktree-subagents](plugins/worktree-subagents) | Hands each git worktree's work to its own background subagent (with a `worktree-worker` agent for it), refuses draft PRs, tells Claude the next steps once a PR is open, and on session end pushes the worktree's branch and removes the clean worktree. |
+| **Mods** (open-choices, phi-guard, secret-safe, status-band, and the checks in issue-linked-pr and worktree-subagents) | **No.** They use Claude Code's own interface and hooks. |
+| **MCP servers** (fhir-toolkit, terminology) | **Yes**, in any app that supports local MCP servers. Instructions below. |
+| **Skills** (`SKILL.md` files) | **Yes**, in tools that support the Agent Skills format. Instructions below. |
+| **Agent** (hipaa-change-review) | **Partly.** Its instructions are plain Markdown you can use as a prompt. |
+| **Agent** (worktree-worker, in worktree-subagents) | **No.** It relies on Claude Code's background subagents and the worktree-subagents mod. |
 
-## Install
+### MCP servers (fhir-toolkit and terminology)
 
-At the prompt of a Claude Code terminal session:
+Both servers are plain JavaScript with no dependencies. You need [Node.js](https://nodejs.org/) 18 or later and a copy of this repository:
 
 ```
-/plugin install open-choices --marketplace Seventy-Five-AI/seventy-five-ai-plugins
+git clone https://github.com/Seventy-Five-AI/seventy-five-ai-plugins.git
 ```
 
-Answer `y` to add the marketplace, then pick a scope (user installs it for every session).
+In the examples, replace `/path/to/seventy-five-ai-plugins` with the full path to that folder. On Windows, forward slashes work (`C:/Users/you/seventy-five-ai-plugins/...`), or write each backslash twice inside JSON.
 
-From a shell:
+**Settings** are passed as environment variables. All are optional.
+
+| Server | Variable | What it is |
+| --- | --- | --- |
+| fhir | `FHIR_BASE_URL` | The FHIR R4 server to search. Default `https://hapi.fhir.org/baseR4` (a public test server; never send real data to it). |
+| fhir | `FHIR_TOKEN` | A bearer token for that server, if it needs one. |
+| terminology | `TERMINOLOGY_FHIR_URL` | Your own licensed FHIR terminology server, for SNOMED CT or CPT. |
+| terminology | `TERMINOLOGY_LICENSED_SYSTEMS` | `snomed`, `cpt` or both. Listing one confirms you hold its license. |
+| terminology | `TERMINOLOGY_FHIR_TOKEN` | A bearer token for that server. |
+
+Leave out the ones you do not need. Do not put tokens in a config file you share or commit.
+
+<details>
+<summary><strong>Claude Desktop</strong></summary>
+
+In Claude Desktop, open **Settings** from the Claude menu, then **Developer**, then **Edit Config**. That opens `claude_desktop_config.json`:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+Add the servers under `mcpServers`, save, then quit and restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "fhir": {
+      "command": "node",
+      "args": ["/path/to/seventy-five-ai-plugins/plugins/fhir-toolkit/server/index.mjs"],
+      "env": { "FHIR_BASE_URL": "https://hapi.fhir.org/baseR4" }
+    },
+    "terminology": {
+      "command": "node",
+      "args": ["/path/to/seventy-five-ai-plugins/plugins/terminology/server/index.mjs"]
+    }
+  }
+}
+```
+
+Source: [Connect to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+Create `.cursor/mcp.json` in your project (for that project only) or `~/.cursor/mcp.json` in your home folder (for every project):
+
+```json
+{
+  "mcpServers": {
+    "fhir": {
+      "command": "node",
+      "args": ["/path/to/seventy-five-ai-plugins/plugins/fhir-toolkit/server/index.mjs"],
+      "env": { "FHIR_BASE_URL": "https://hapi.fhir.org/baseR4" }
+    },
+    "terminology": {
+      "command": "node",
+      "args": ["/path/to/seventy-five-ai-plugins/plugins/terminology/server/index.mjs"]
+    }
+  }
+}
+```
+
+To pass a token without writing it in the file, use `"FHIR_TOKEN": "${env:FHIR_TOKEN}"` and set `FHIR_TOKEN` in your environment.
+
+Source: [Cursor MCP docs](https://cursor.com/docs/context/mcp).
+
+</details>
+
+<details>
+<summary><strong>VS Code (GitHub Copilot agent mode)</strong></summary>
+
+Create `.mcp.json` at the root of your workspace. To use the servers in every workspace, put the same content in your personal Copilot file, `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "fhir": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/path/to/seventy-five-ai-plugins/plugins/fhir-toolkit/server/index.mjs"],
+      "env": { "FHIR_BASE_URL": "https://hapi.fhir.org/baseR4" }
+    },
+    "terminology": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/path/to/seventy-five-ai-plugins/plugins/terminology/server/index.mjs"]
+    }
+  }
+}
+```
+
+To pass a token without writing it in the file, use `"FHIR_TOKEN": "${FHIR_TOKEN}"` and set `FHIR_TOKEN` in your environment.
+
+Source: [VS Code MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+
+</details>
+
+<details>
+<summary><strong>OpenAI Codex CLI</strong></summary>
+
+Add each server with one command:
 
 ```
-claude plugin install open-choices --marketplace Seventy-Five-AI/seventy-five-ai-plugins
+codex mcp add fhir --env FHIR_BASE_URL=https://hapi.fhir.org/baseR4 -- node /path/to/seventy-five-ai-plugins/plugins/fhir-toolkit/server/index.mjs
+codex mcp add terminology -- node /path/to/seventy-five-ai-plugins/plugins/terminology/server/index.mjs
 ```
 
-In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `Seventy-Five-AI/seventy-five-ai-plugins`, then **Add plugin**.
+Or edit `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project) by hand:
 
-## Adding a plugin
+```toml
+[mcp_servers.fhir]
+command = "node"
+args = ["/path/to/seventy-five-ai-plugins/plugins/fhir-toolkit/server/index.mjs"]
 
-1. Put it in its own folder under `plugins/<name>/`, with `.claude-plugin/plugin.json` whose `name` matches the folder.
+[mcp_servers.fhir.env]
+FHIR_BASE_URL = "https://hapi.fhir.org/baseR4"
+
+[mcp_servers.terminology]
+command = "node"
+args = ["/path/to/seventy-five-ai-plugins/plugins/terminology/server/index.mjs"]
+```
+
+Source: [Codex MCP docs](https://developers.openai.com/codex/mcp).
+
+</details>
+
+The same safety rules apply in every app. The fhir server refuses to send records to a public test server unless they are tagged as test data, and it has no tool that writes to a server. Terminology searches go to the US National Library of Medicine's public APIs, so never put patient details in a search.
+
+### Skills
+
+A skill is a folder holding a `SKILL.md` file, sometimes with extra files beside it. Tools that support the Agent Skills format read the same files. To use one, copy the **whole skill folder** (not just `SKILL.md`) from `plugins/<plugin>/skills/<skill>/` into the tool's skills folder:
+
+| Tool | Project folder (shared with your team) | Personal folder (all your projects) |
+| --- | --- | --- |
+| OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot in VS Code | `.github/skills/` | `~/.copilot/skills/` |
+| Cursor | `.cursor/skills/` or `.agents/skills/` | `~/.cursor/skills/` or `~/.agents/skills/` |
+
+For example, `plugins/ops-runbooks/skills/incident-writeup/` becomes `.agents/skills/incident-writeup/` for Codex. Restart the tool if a new skill does not show up.
+
+The skills in this repository:
+
+| Plugin | Skill folders | Notes |
+| --- | --- | --- |
+| ops-runbooks | `incident-writeup`, `change-request`, `downtime-playbook`, `vendor-baa-checklist` | Stand alone. |
+| onc-cert-tracker | `onc-cert-tracker` | Its `references/` folder must come along. |
+| ci-quota-aware | `verify-ci-locally` | Needs a tool that can run shell commands. |
+| issue-linked-pr | `link-issue` | Uses the GitHub CLI (`gh`). The enforcing check is a Claude Code mod and does not come along. |
+| fhir-toolkit | `fhir-toolkit` | Set up the [fhir MCP server](#mcp-servers-fhir-toolkit-and-terminology) too; the skill drives its tools. |
+| terminology | `terminology` | Set up the [terminology MCP server](#mcp-servers-fhir-toolkit-and-terminology) too; the skill drives its tools. |
+
+The skills were written for Claude and mention it by name. Other tools can follow them, but we test them in Claude Code.
+
+Sources: [Codex skills](https://developers.openai.com/codex/skills), [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference), [Cursor skills](https://cursor.com/docs/context/skills).
+
+### Agents as prompts
+
+[`plugins/hipaa-change-review/agents/hipaa-change-review.md`](plugins/hipaa-change-review/agents/hipaa-change-review.md) is plain Markdown. In another AI tool, paste the text below its `---` header into the chat along with your change, or save it as a reusable prompt. Outside Claude Code nothing enforces its read-only tool list, so check what the tool is allowed to do.
+
+## Contributing
+
+To add a plugin:
+
+1. Put it in its own folder, `plugins/<name>/`, with `.claude-plugin/plugin.json` whose `name` matches the folder.
 2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
-3. Run `claude plugin validate plugins/<name>` (and `claude plugin test plugins/<name>` for a mod with tests).
+3. Add it to the right table in this README, with its type and what it works with.
+4. Run `claude plugin validate plugins/<name>` (and `claude plugin test plugins/<name>` for a mod with tests).
 
 A plugin can hold any of `skills/`, `agents/`, `commands/`, `hooks/` (including mod modules) and an `.mcp.json` for MCP servers.
+
+**Screenshots:** put images in `media/`, named `<plugin>-<what>.png` (for example `status-band-band.png`). Link them with a relative path (`media/...` from this README, `../../media/...` from a plugin's README), with alt text and a one-line caption. Use synthetic data only.
+
+Never put real patient data, credentials or tokens in an issue, a pull request, a screenshot or a test fixture.
 
 ## License
 

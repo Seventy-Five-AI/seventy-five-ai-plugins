@@ -2,6 +2,10 @@
 
 A Claude Code mod that keeps the questions and decisions Claude leaves open in a **Decisions pane** beside the chat, and keeps them there until they are settled. Pick an option or type your own answer to draft it, then send the drafts together; or just answer in your own message and the mod settles the decision for you.
 
+![The open-choices Decisions pane in Claude Code: a Decisions tab beside Diff and Memory, the header "75 SEVENTY-FIVE AI DECISIONS, nothing open", and one entry under Decided marked "picked in the pane"](../../media/open-decisions-panel.png)
+
+*The Decisions pane in the terminal, with nothing open and one decision settled in the pane.*
+
 ## The pane
 
 The pane opens beside the transcript the first time a reply leaves a decision open (docked in the terminal's fullscreen layout, above the prompt otherwise; on the desktop app it can be minimized to a widget). `/decisions` opens it at any time.
