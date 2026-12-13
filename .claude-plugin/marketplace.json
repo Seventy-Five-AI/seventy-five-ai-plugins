@@ -56,6 +56,11 @@
       "name": "terminology",
       "source": "./plugins/terminology",
       "description": "Medical code lookups: ICD-10-CM, LOINC and RxNorm from the free NLM public APIs; SNOMED CT and CPT only through your own licensed FHIR terminology server. Nothing licensed is bundled"
+    },
+    {
+      "name": "onc-cert-tracker",
+      "source": "./plugins/onc-cert-tracker",
+      "description": "A skill that maps code, tests and docs to ONC Health IT Certification criteria (170.315 (b), (d), (g)(10) and the rest), lists missing evidence and writes an evidence checklist with file:line citations"
     }
   ]
 }

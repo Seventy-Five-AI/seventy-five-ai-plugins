@@ -1,0 +1,7 @@
+{
+  "name": "onc-cert-tracker",
+  "version": "0.1.0",
+  "description": "A skill that maps a codebase's code, tests and docs to ONC Health IT Certification criteria (45 CFR 170.315: (b) care coordination, (d) privacy and security, (g)(10) standardized API and the rest), lists the evidence that is missing and writes an evidence checklist. Generic: works on any EHR or health IT product",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
