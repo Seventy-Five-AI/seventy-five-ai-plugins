@@ -1,17 +1,7 @@
 {
   "name": "open-choices",
-  "version": "0.3.0",
-  "description": "Keeps the decisions Claude leaves open in a Decisions pane beside the chat until you answer them: pick or type a draft and send, or just answer in chat and it settles itself",
-  "author": { "name": "Seventy-Five AI" },
+  "version": "0.2.0",
+  "description": "Shows the questions and decisions Claude leaves open as buttons above the prompt: pick an option or type your own answer",
   "types": "./types/index.d.ts",
-  "license": "MIT",
-  "userConfig": {
-    "palette": {
-      "type": "string",
-      "title": "Colors",
-      "description": "seventy-five: the Seventy-Five AI palette (violet accent, amber mark) and wordmark. neutral: your Claude Code theme's own colors, no brand.",
-      "options": ["seventy-five", "neutral"],
-      "default": "seventy-five"
-    }
-  }
+  "license": "MIT"
 }

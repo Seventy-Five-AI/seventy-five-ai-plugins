@@ -6,7 +6,7 @@ The `seventy-five-ai` marketplace: Claude Code plugins, skills, agents, mods and
 
 | Plugin | What it does |
 | --- | --- |
-| [open-choices](plugins/open-choices) | Keeps the decisions Claude leaves open in a branded Decisions pane beside the chat until they are settled: press a number to draft an answer and send the drafts together, or answer in your own words and the decision settles itself. Claude can resolve or drop decisions too. |
+| [open-choices](plugins/open-choices) | Shows the questions and decisions Claude leaves open as buttons above the prompt: press a number to pick an option, or type your own answer. |
 | [phi-guard](plugins/phi-guard) | Blocks tool calls that would send protected health information out of your machine (issues, PRs, commit messages, web requests, messaging tools), and tells Claude to use synthetic data instead. |
 | [secret-safe](plugins/secret-safe) | Blocks shell commands that would print a secret into the conversation (secret-manager reads, `cat .env`, env dumps, `echo $GITHUB_TOKEN`) without tripping on text that only mentions them, and steers Claude to resolve secrets at runtime. |
 | [status-band](plugins/status-band) | A compact band above the prompt: this session's subagents (running, done, failed) and the current repo's open PRs with their check state, folding to one line beside other band rows and staying quiet when `gh` is not signed in. |

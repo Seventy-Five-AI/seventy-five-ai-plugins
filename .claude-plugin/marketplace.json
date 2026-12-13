@@ -10,7 +10,7 @@
     {
       "name": "open-choices",
       "source": "./plugins/open-choices",
-      "description": "Keeps the decisions Claude leaves open in a Decisions pane beside the chat until you answer them: pick or type a draft and send, or just answer in chat and it settles itself"
+      "description": "Shows the questions and decisions Claude leaves open as buttons above the prompt: pick an option or type your own answer"
     },
     {
       "name": "phi-guard",
