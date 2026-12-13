@@ -106,6 +106,16 @@
       "name": "adr-keeper",
       "source": "./plugins/adr-keeper",
       "description": "Writes and maintains architecture decision records in your repo's existing format (MADR, adr-tools, log4brains): numbering, index, status and supersede links, spike outcomes, PR and issue links"
+    },
+    {
+      "name": "ccda-toolkit",
+      "source": "./plugins/ccda-toolkit",
+      "description": "C-CDA tools: summarise document type and sections, structural checks (US Realm Header, required CCD sections, templateId/LOINC agreement, empty sections) and C-CDA to FHIR R4 for problems, allergies, medications, results and vitals. Zero-dependency local server; synthetic samples only"
+    },
+    {
+      "name": "x12-edi",
+      "source": "./plugins/x12-edi",
+      "description": "Parses X12 005010 healthcare EDI (270/271, 276/277, 278, 835, 837P/I) into envelopes and loops, explains a transaction in plain English, and checks control numbers and segment counts. Runs locally, no dependencies"
     }
   ]
 }
