@@ -76,6 +76,13 @@ A synthetic sample CCD is in [`server/samples/synthetic-ccd.xml`](server/samples
   `effectiveTime`, else are cut to the date. The result says which.
 - No vocabularies are bundled. The only SNOMED CT codes in the server are the handful that the
   HL7 concept maps use for status, allergy type, severity and no-known-allergy.
+
+## SNOMED CT codes
+
+The server holds about 20 bare SNOMED CT codes, and the synthetic sample 6 more. They are used
+only to recognise values that C-CDA documents carry, and the server's codes are taken from HL7's
+published C-CDA on FHIR ConceptMaps. No SNOMED CT descriptions or release files are included.
+Where your work needs SNOMED CT content, you need your own SNOMED CT licence or affiliate access.
 - Tool results are capped at about 200 KB of text.
 
 ## Test
