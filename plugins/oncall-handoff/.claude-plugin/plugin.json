@@ -1,0 +1,7 @@
+{
+  "name": "oncall-handoff",
+  "version": "0.1.0",
+  "description": "Write the on-call shift handoff for a time window: what to do first, open incidents and their state, alerts that fired (from pasted or file exports), deploys and rollbacks, PRs merged (gh), config changes, watch items and promises made. Compact, UTC times, links instead of pasted logs, and a PHI and secret gate",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
