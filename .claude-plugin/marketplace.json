@@ -41,6 +41,11 @@
       "name": "ci-quota-aware",
       "source": "./plugins/ci-quota-aware",
       "description": "Never block on hosted CI: treats GitHub Actions minutes, billing and scanner-quota refusals as noise, reproduces the CI job locally from the workflow or Jenkinsfile (Docker for services) and reports exactly what was verified"
+    },
+    {
+      "name": "hipaa-change-review",
+      "source": "./plugins/hipaa-change-review",
+      "description": "A read-only agent that reviews a diff for HIPAA-relevant defects (missing audit logging or authorization on PHI, PHI in logs, errors, URLs or analytics, unencrypted storage or transport, open-ended retention, real-looking PHI in fixtures) and returns ranked findings with file:line and a fix"
     }
   ]
 }
