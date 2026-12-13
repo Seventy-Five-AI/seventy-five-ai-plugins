@@ -90,7 +90,8 @@ export const register: Register = on => {
         after.questions.length === 1
           ? value
           : after.questions.map((q, k) => `${q.q}\n→ ${after.answers[k]}`).join('\n\n')
-      await $.prompt.submit({ text, asUser: true })
+      // Not awaited: submit resolves only once the new turn is running, which outlasts the 10s press budget.
+      void $.prompt.submit({ text, asUser: true }).catch(() => undefined)
     }
 
     const total = choices.questions.length
