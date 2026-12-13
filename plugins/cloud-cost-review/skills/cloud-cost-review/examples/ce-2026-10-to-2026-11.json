@@ -1,0 +1,387 @@
+{
+  "GroupDefinitions": [
+    {
+      "Type": "DIMENSION",
+      "Key": "SERVICE"
+    },
+    {
+      "Type": "DIMENSION",
+      "Key": "USAGE_TYPE"
+    }
+  ],
+  "ResultsByTime": [
+    {
+      "TimePeriod": {
+        "Start": "2026-10-01",
+        "End": "2026-11-01"
+      },
+      "Total": {},
+      "Groups": [
+        {
+          "Keys": [
+            "Amazon Elastic Compute Cloud - Compute",
+            "USE2-BoxUsage:m5.2xlarge"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "1105.9200000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "2880.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-NatGateway-Bytes"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "140.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "3111.1100",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-NatGateway-Hours"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "32.4000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "720.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-EBS:VolumeUsage.gp3"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "300.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "3750.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-EBS:SnapshotUsage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "180.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "3600.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Relational Database Service",
+            "USE2-InstanceUsage:db.r6g.xlarge"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "650.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "720.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Simple Storage Service",
+            "USE2-TimedStorage-ByteHrs"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "90.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "3913.0400",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Elastic Load Balancing",
+            "USE2-LoadBalancerUsage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "32.4000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "1440.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Elastic Load Balancing",
+            "USE2-LCUUsage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "0.4000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "50.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "AmazonCloudWatch",
+            "USE2-DataProcessing-Bytes"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "20.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "40.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Virtual Private Cloud",
+            "USE2-PublicIPv4:IdleAddress"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "7.2000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "1440.0000",
+              "Unit": "N/A"
+            }
+          }
+        }
+      ],
+      "Estimated": false
+    },
+    {
+      "TimePeriod": {
+        "Start": "2026-11-01",
+        "End": "2026-12-01"
+      },
+      "Total": {},
+      "Groups": [
+        {
+          "Keys": [
+            "Amazon Elastic Compute Cloud - Compute",
+            "USE2-BoxUsage:m5.2xlarge"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "1105.9200000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "2880.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-NatGateway-Bytes"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "610.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "13555.5600",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-NatGateway-Hours"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "32.4000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "720.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-EBS:VolumeUsage.gp3"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "320.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "4000.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "EC2 - Other",
+            "USE2-EBS:SnapshotUsage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "195.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "3900.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Relational Database Service",
+            "USE2-InstanceUsage:db.r6g.xlarge"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "650.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "720.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Simple Storage Service",
+            "USE2-TimedStorage-ByteHrs"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "95.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "4130.4300",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Elastic Load Balancing",
+            "USE2-LoadBalancerUsage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "48.6000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "2160.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Elastic Load Balancing",
+            "USE2-LCUUsage"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "0.4000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "50.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "AmazonCloudWatch",
+            "USE2-DataProcessing-Bytes"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "260.0000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "520.0000",
+              "Unit": "N/A"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon Virtual Private Cloud",
+            "USE2-PublicIPv4:IdleAddress"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "10.8000000000",
+              "Unit": "USD"
+            },
+            "UsageQuantity": {
+              "Amount": "2160.0000",
+              "Unit": "N/A"
+            }
+          }
+        }
+      ],
+      "Estimated": false
+    }
+  ],
+  "DimensionValueAttributes": []
+}

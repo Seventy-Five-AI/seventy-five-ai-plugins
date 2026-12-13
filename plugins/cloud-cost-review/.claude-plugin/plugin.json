@@ -1,0 +1,7 @@
+{
+  "name": "cloud-cost-review",
+  "version": "0.1.0",
+  "description": "Explain a cloud bill read-only: top month-over-month movers and why, idle and oversized resources, missing cost-allocation tags and commitment coverage, from AWS Cost Explorer, CUR 2.0 / FOCUS exports, GCP or Azure cost exports or infracost JSON, ending in a short savings list with an estimate and a risk per item",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

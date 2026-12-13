@@ -1,0 +1,23 @@
+bill_billing_period_start_date,line_item_usage_start_date,line_item_line_item_type,line_item_product_code,line_item_usage_type,line_item_operation,line_item_resource_id,line_item_usage_amount,line_item_unblended_cost,pricing_term,product_region_code,resource_tags
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-BoxUsage:m5.2xlarge,RunInstances,i-0a1b2c3d4e5f60001,720,276.48,OnDemand,us-east-2,"{""user_team"": ""payments"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-BoxUsage:m5.2xlarge,RunInstances,i-0a1b2c3d4e5f60002,720,276.48,OnDemand,us-east-2,"{""user_team"": ""payments"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-BoxUsage:m5.2xlarge,RunInstances,i-0a1b2c3d4e5f60003,720,276.48,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-BoxUsage:m5.2xlarge,RunInstances,i-0a1b2c3d4e5f60004,720,276.48,OnDemand,us-east-2,"{""user_team"": ""search"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-NatGateway-Hours,NatGateway,nat-0f1e2d3c4b5a60001,720,32.40,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-NatGateway-Bytes,NatGateway,nat-0f1e2d3c4b5a60001,13555.56,610.00,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-EBS:VolumeUsage.gp3,CreateVolume-Gp3,vol-0c1d2e3f4a5b60001,2000,160.00,OnDemand,us-east-2,"{""user_team"": ""payments"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-EBS:VolumeUsage.gp3,CreateVolume-Gp3,vol-0c1d2e3f4a5b60002,1500,120.00,OnDemand,us-east-2,"{""user_team"": ""search"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-EBS:VolumeUsage.gp3,CreateVolume-Gp3,vol-0c1d2e3f4a5b60003,500,40.00,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-EBS:SnapshotUsage,CreateSnapshot,snap-0d1e2f3a4b5c60001,2400,120.00,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonEC2,USE2-EBS:SnapshotUsage,CreateSnapshot,snap-0d1e2f3a4b5c60002,1500,75.00,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonRDS,USE2-InstanceUsage:db.r6g.xlarge,CreateDBInstance:0014,db:zz-payments-db,720,650.00,OnDemand,us-east-2,"{""user_team"": ""payments"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonS3,USE2-TimedStorage-ByteHrs,StandardStorage,zz-example-assets,4130.43,95.00,OnDemand,us-east-2,"{""user_team"": ""search"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AWSELB,USE2-LoadBalancerUsage,LoadBalancing:Application,loadbalancer/app/zz-web/0a1b2c3d4e5f6001,720,16.20,OnDemand,us-east-2,"{""user_team"": ""payments"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AWSELB,USE2-LCUUsage,LoadBalancing:Application,loadbalancer/app/zz-web/0a1b2c3d4e5f6001,30,0.24,OnDemand,us-east-2,"{""user_team"": ""payments"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AWSELB,USE2-LoadBalancerUsage,LoadBalancing:Application,loadbalancer/app/zz-api/0a1b2c3d4e5f6002,720,16.20,OnDemand,us-east-2,"{""user_team"": ""search"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AWSELB,USE2-LCUUsage,LoadBalancing:Application,loadbalancer/app/zz-api/0a1b2c3d4e5f6002,20,0.16,OnDemand,us-east-2,"{""user_team"": ""search"", ""user_env"": ""prod""}"
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AWSELB,USE2-LoadBalancerUsage,LoadBalancing:Application,loadbalancer/app/zz-loadtest-tmp/0a1b2c3d4e5f6003,720,16.20,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonCloudWatch,USE2-DataProcessing-Bytes,PutLogEvents,,520,260.00,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonVPC,USE2-PublicIPv4:IdleAddress,AllocateAddressVPC,eipalloc-0e1f2a3b4c5d60001,720,3.60,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonVPC,USE2-PublicIPv4:IdleAddress,AllocateAddressVPC,eipalloc-0e1f2a3b4c5d60002,720,3.60,OnDemand,us-east-2,{}
+2026-11-01T00:00:00Z,2026-11-01T00:00:00Z,Usage,AmazonVPC,USE2-PublicIPv4:IdleAddress,AllocateAddressVPC,eipalloc-0e1f2a3b4c5d60003,720,3.60,OnDemand,us-east-2,{}
