@@ -1,0 +1,7 @@
+{
+  "name": "adr-keeper",
+  "version": "0.1.0",
+  "description": "A skill that writes and maintains architecture decision records: finds the repo's ADR folder and format (MADR, adr-tools, Nygard) and follows it, numbers new records, keeps the index, moves status (proposed, accepted, rejected, deprecated, superseded) and updates both records, records a spike's outcome, and links the ADR from the PR and issue",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
