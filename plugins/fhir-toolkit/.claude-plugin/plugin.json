@@ -1,0 +1,29 @@
+{
+  "name": "fhir-toolkit",
+  "version": "0.1.0",
+  "description": "FHIR R4 tools for Claude: validate resources, map HL7 v2 ADT and ORU messages to FHIR bundles, generate synthetic test patients and search a FHIR server (the public HAPI sandbox by default). Synthetic data only",
+  "author": {
+    "name": "Seventy-Five AI"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "fhirBaseUrl": {
+      "type": "string",
+      "title": "FHIR base URL",
+      "description": "FHIR R4 server for searches and $validate, for example https://hapi.fhir.org/baseR4 (the default). Must be https, or http on localhost.",
+      "default": "https://hapi.fhir.org/baseR4"
+    },
+    "fhirToken": {
+      "type": "string",
+      "title": "Bearer token (optional)",
+      "description": "Sent as Authorization: Bearer to the FHIR server. Leave empty for open sandboxes.",
+      "sensitive": true,
+      "default": ""
+    }
+  },
+  "network": {
+    "hosts": [
+      "hapi.fhir.org"
+    ]
+  }
+}

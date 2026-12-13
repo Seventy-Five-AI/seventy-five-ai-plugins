@@ -46,6 +46,11 @@
       "name": "hipaa-change-review",
       "source": "./plugins/hipaa-change-review",
       "description": "A read-only agent that reviews a diff for HIPAA-relevant defects (missing audit logging or authorization on PHI, PHI in logs, errors, URLs or analytics, unencrypted storage or transport, open-ended retention, real-looking PHI in fixtures) and returns ranked findings with file:line and a fix"
+    },
+    {
+      "name": "fhir-toolkit",
+      "source": "./plugins/fhir-toolkit",
+      "description": "FHIR R4 tools: validate resources, map HL7 v2 ADT and ORU messages to FHIR bundles, generate synthetic test patients and search a FHIR server (the public HAPI sandbox by default). Synthetic data only"
     }
   ]
 }
