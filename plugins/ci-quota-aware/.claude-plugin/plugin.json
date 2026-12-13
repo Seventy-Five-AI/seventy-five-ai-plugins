@@ -1,0 +1,7 @@
+{
+  "name": "ci-quota-aware",
+  "version": "0.1.0",
+  "description": "Never block on hosted CI: treats GitHub Actions minutes, billing and scanner-quota refusals as noise, reproduces the CI job locally from the workflow or Jenkinsfile (Docker for services) and reports exactly what was verified",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

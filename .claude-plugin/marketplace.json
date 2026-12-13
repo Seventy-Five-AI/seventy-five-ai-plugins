@@ -36,6 +36,11 @@
       "name": "issue-linked-pr",
       "source": "./plugins/issue-linked-pr",
       "description": "Every pull request links an issue: a skill that finds or opens the issue and fills Closes/Refs from the PR template, and a hook that refuses gh pr create without an issue link in repos that opt in"
+    },
+    {
+      "name": "ci-quota-aware",
+      "source": "./plugins/ci-quota-aware",
+      "description": "Never block on hosted CI: treats GitHub Actions minutes, billing and scanner-quota refusals as noise, reproduces the CI job locally from the workflow or Jenkinsfile (Docker for services) and reports exactly what was verified"
     }
   ]
 }
