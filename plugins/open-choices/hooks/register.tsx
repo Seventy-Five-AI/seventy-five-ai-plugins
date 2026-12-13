@@ -91,6 +91,8 @@ export const register: Register = on => {
           ? value
           : after.questions.map((q, k) => `${q.q}\n→ ${after.answers[k]}`).join('\n\n')
       // Not awaited: submit resolves only once the new turn is running, which outlasts the 10s press budget.
+      // Clear now: while a turn runs the submit is queued, and a band left up invites a second press.
+      await update($, open, () => null)
       void $.prompt.submit({ text, asUser: true }).catch(() => undefined)
     }
 
