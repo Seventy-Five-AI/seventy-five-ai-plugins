@@ -1,0 +1,7 @@
+{
+  "name": "alert-review",
+  "version": "0.1.0",
+  "description": "A read-only review agent for alert rules (Prometheus and Alertmanager, CloudWatch alarms in CDK, CloudFormation or Terraform, Datadog monitors, Grafana alerting, PagerDuty and Opsgenie routing) that finds noise and gaps: no duration, no runbook, no owner or severity, duplicates, cause-based pages, thresholds nobody can act on, flapping, missing inhibition and critical paths with no alert, ranked with file:line and a fix",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
