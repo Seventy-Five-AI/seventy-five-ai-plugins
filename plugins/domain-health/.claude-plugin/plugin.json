@@ -1,0 +1,7 @@
+{
+  "name": "domain-health",
+  "version": "0.1.0",
+  "description": "Read-only health checks for a domain you name: DNS records and dangling CNAMEs, CAA, SPF syntax and the 10-lookup limit, DKIM keys for given selectors, DMARC policy and reporting, TLS certificate chain, expiry and host coverage, and HTTP security headers (HSTS, CSP, framing, nosniff, HTTPS redirect). Zero-dependency MCP server plus a skill",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
