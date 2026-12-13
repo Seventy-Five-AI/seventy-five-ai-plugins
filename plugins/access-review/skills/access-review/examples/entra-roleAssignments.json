@@ -1,0 +1,5 @@
+{"value":[
+ {"id":"ra-1","roleDefinitionId":"62e90394-69f5-4237-9190-012177145e10","directoryScopeId":"/","principalId":"00000000-0000-4000-8000-00000000a001","principal":{"@odata.type":"#microsoft.graph.user","userPrincipalName":"ana.testcase@example.com"}},
+ {"id":"ra-2","roleDefinitionId":"62e90394-69f5-4237-9190-012177145e10","directoryScopeId":"/","principalId":"00000000-0000-4000-8000-00000000a003","principal":{"@odata.type":"#microsoft.graph.user","userPrincipalName":"cara.fixture@example.com"}},
+ {"id":"ra-3","roleDefinitionId":"fe930be7-5e62-47db-91af-98c3a49a38b1","directoryScopeId":"/","principalId":"00000000-0000-4000-8000-00000000a002","principal":{"@odata.type":"#microsoft.graph.user","userPrincipalName":"ben.sample@example.com"}}
+]}

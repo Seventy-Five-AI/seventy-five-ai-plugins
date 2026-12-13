@@ -1,0 +1,2 @@
+[{"login":"htest-dev","id":9100007,"type":"User","role_name":"write","permissions":{"pull":true,"triage":true,"push":true,"maintain":false,"admin":false}},
+ {"login":"htest-zed","id":9100008,"type":"User","role_name":"admin","permissions":{"pull":true,"triage":true,"push":true,"maintain":true,"admin":true}}]

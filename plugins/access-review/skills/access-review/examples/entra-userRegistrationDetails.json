@@ -1,0 +1,6 @@
+{"value":[
+ {"id":"00000000-0000-4000-8000-00000000a001","userPrincipalName":"ana.testcase@example.com","userType":"member","isAdmin":true,"isMfaRegistered":true,"isMfaCapable":true,"methodsRegistered":["microsoftAuthenticatorPush","passKeyDeviceBound"]},
+ {"id":"00000000-0000-4000-8000-00000000a002","userPrincipalName":"ben.sample@example.com","userType":"member","isAdmin":true,"isMfaRegistered":true,"isMfaCapable":true,"methodsRegistered":["microsoftAuthenticatorPush"]},
+ {"id":"00000000-0000-4000-8000-00000000a003","userPrincipalName":"cara.fixture@example.com","userType":"member","isAdmin":true,"isMfaRegistered":false,"isMfaCapable":false,"methodsRegistered":[]},
+ {"id":"00000000-0000-4000-8000-00000000a004","userPrincipalName":"vendor.rep_partner.example#EXT#@htestorg.onmicrosoft.example","userType":"guest","isAdmin":false,"isMfaRegistered":false,"isMfaCapable":false,"methodsRegistered":[]}
+]}

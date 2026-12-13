@@ -1,0 +1,7 @@
+primaryEmail,name.fullName,isAdmin,isDelegatedAdmin,lastLoginTime,isEnrolledIn2Sv,isEnforcedIn2Sv,suspended,archived,creationTime,orgUnitPath
+ana.testcase@example.com,Ana Testcase,True,False,2026-12-12T15:01:00.000Z,True,True,False,False,2024-05-01T09:00:00.000Z,/
+cara.fixture@example.com,Cara Fixture,False,True,2026-12-11T10:22:00.000Z,False,False,False,False,2024-07-01T09:00:00.000Z,/Engineering
+fay.stub@example.com,Fay Stub,False,False,2026-09-14T17:05:00.000Z,True,False,False,False,2025-01-06T09:00:00.000Z,/Clinic
+ben.sample@example.com,Ben Sample,False,False,2026-10-30T16:00:00.000Z,True,True,True,False,2024-06-15T09:00:00.000Z,/Engineering
+breakglass@example.com,Break Glass,True,False,2026-11-28T03:12:00.000Z,True,True,False,False,2024-03-10T12:00:00.000Z,/Admin
+intern.temp@example.com,Intern Temp,False,False,1970-01-01T00:00:00.000Z,False,False,False,False,2026-06-01T09:00:00.000Z,/Clinic

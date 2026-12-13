@@ -1,0 +1,2 @@
+{"Users":[{"UserName":"ana.testcase","Arn":"arn:aws:iam::EXAMPLE-ACCT:user/ana.testcase"},{"UserName":"ci-legacy","Arn":"arn:aws:iam::EXAMPLE-ACCT:user/ci-legacy"}],
+ "Group":{"GroupName":"Admins","Arn":"arn:aws:iam::EXAMPLE-ACCT:group/Admins"}}

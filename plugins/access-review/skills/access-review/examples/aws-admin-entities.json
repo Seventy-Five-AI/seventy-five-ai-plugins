@@ -1,0 +1,3 @@
+{"PolicyGroups":[{"GroupName":"Admins","GroupId":"AGPAEXAMPLEADMINS01"}],
+ "PolicyUsers":[{"UserName":"breakglass-admin","UserId":"AIDAEXAMPLEBREAKGL1"},{"UserName":"ben.sample","UserId":"AIDAEXAMPLEBENSAMP1"}],
+ "PolicyRoles":[{"RoleName":"OrganizationAccountAccessRole","RoleId":"AROAEXAMPLEORGACCE1"}]}

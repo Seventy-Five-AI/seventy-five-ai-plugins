@@ -1,0 +1,7 @@
+{
+  "name": "access-review",
+  "version": "0.1.0",
+  "description": "Periodic user access review across a GitHub org, AWS IAM and IAM Identity Center, Google Workspace or Microsoft Entra ID through the user's own read-only CLIs: flags departed staff, stale accounts, missing MFA, admin sprawl, shared and break-glass accounts and outside collaborators, then writes the review record and a removal list for a human to approve. Never removes access itself",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

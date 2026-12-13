@@ -1,0 +1,7 @@
+name,email,github,status,end_date
+Ana Testcase,ana.testcase@example.com,htest-ana,active,
+Ben Sample,ben.sample@example.com,htest-ben,leaver,2026-10-31
+Cara Fixture,cara.fixture@example.com,htest-cara,active,
+Dev Mock,dev.mock@example.com,htest-dev,contractor,
+Eli Dummy,eli.dummy@example.com,htest-eli,leave of absence,
+Fay Stub,fay.stub@example.com,,leaver,2026-09-15
