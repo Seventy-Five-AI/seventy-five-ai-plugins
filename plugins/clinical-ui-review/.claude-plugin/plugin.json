@@ -1,0 +1,7 @@
+{
+  "name": "clinical-ui-review",
+  "version": "0.1.0",
+  "description": "A read-only review agent that checks a UI change for WCAG 2.2 AA / Section 508 defects and clinical-safety display patterns (colour-only meaning, missing units, ambiguous dates, look-alike drug names without tall-man letters, truncated values, trailing zeros and naked decimals, alert fatigue, keyboard traps, missing labels) and returns ranked findings with file:line and a fix",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
