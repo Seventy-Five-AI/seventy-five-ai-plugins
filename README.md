@@ -292,7 +292,7 @@ Needs: status-band's pull request row needs the GitHub CLI (`gh`), signed in. Wi
 
 **open-choices**: the Decisions pane in the terminal, with nothing open and one settled decision.
 
-![The open-choices Decisions pane in Claude Code: a Decisions tab beside Diff and Memory, the header "75 SEVENTY-FIVE AI DECISIONS, nothing open", and one entry under Decided marked "picked in the pane"](media/open-decisions-panel.png)
+![The open-choices Decisions pane in Claude Code: a Decisions tab beside Diff and Memory, the header "75 SEVENTY-FIVE AI DECISIONS, nothing open", and one entry under Decided marked "picked in the pane"](media/open-choices-decisions-pane.png)
 
 **status-band**: the band above the prompt.
 
