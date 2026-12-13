@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readDelimiters, x12Check, x12Explain, x12Parse } from './x12.mjs';
 
-const sample = (name) => readFileSync(fileURLToPath(new URL(`../samples/${name}.x12`, import.meta.url)), 'utf8');
+// Normalize to LF: a Windows checkout with autocrlf gives CRLF, which the parser accepts but the edits below assume LF.
+const sample = (name) => readFileSync(fileURLToPath(new URL(`../samples/${name}.x12`, import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
 const SAMPLES = ['270', '271', '276', '277', '278', '835', '837p', '837i'];
 
 // Flatten a loop tree into "loop<NM1/N1 qualifier>" paths for compact assertions.
