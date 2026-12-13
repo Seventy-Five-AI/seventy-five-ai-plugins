@@ -51,6 +51,11 @@
       "name": "fhir-toolkit",
       "source": "./plugins/fhir-toolkit",
       "description": "FHIR R4 tools: validate resources, map HL7 v2 ADT and ORU messages to FHIR bundles, generate synthetic test patients and search a FHIR server (the public HAPI sandbox by default). Synthetic data only"
+    },
+    {
+      "name": "terminology",
+      "source": "./plugins/terminology",
+      "description": "Medical code lookups: ICD-10-CM, LOINC and RxNorm from the free NLM public APIs; SNOMED CT and CPT only through your own licensed FHIR terminology server. Nothing licensed is bundled"
     }
   ]
 }

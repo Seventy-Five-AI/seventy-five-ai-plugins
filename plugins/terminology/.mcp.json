@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "terminology": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "TERMINOLOGY_FHIR_URL": "${user_config.licensedFhirUrl}",
+        "TERMINOLOGY_LICENSED_SYSTEMS": "${user_config.licensedSystems}",
+        "TERMINOLOGY_FHIR_TOKEN": "${user_config.licensedFhirToken}"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "terminology",
+  "version": "0.1.0",
+  "description": "Medical code lookups for Claude: ICD-10-CM, LOINC and RxNorm from the free NLM public APIs (Clinical Tables, RxNav). SNOMED CT and CPT only through a FHIR terminology server you configure after confirming you hold the license; nothing licensed is bundled",
+  "author": {
+    "name": "Seventy-Five AI"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "licensedFhirUrl": {
+      "type": "string",
+      "title": "Licensed FHIR terminology server (optional)",
+      "description": "Base URL of a FHIR terminology server that serves SNOMED CT and/or CPT under your license, for example https://tx.example.org/fhir. Must be https, or http on localhost. Leave empty to use only the free vocabularies.",
+      "default": ""
+    },
+    "licensedSystems": {
+      "type": "string",
+      "title": "Licensed systems (optional)",
+      "description": "Comma-separated list of the licensed systems you are entitled to use through that server: snomed, cpt. Listing one confirms you hold its license.",
+      "default": ""
+    },
+    "licensedFhirToken": {
+      "type": "string",
+      "title": "Terminology server bearer token (optional)",
+      "description": "Sent as Authorization: Bearer to the licensed terminology server only.",
+      "sensitive": true,
+      "default": ""
+    }
+  },
+  "network": {
+    "hosts": [
+      "clinicaltables.nlm.nih.gov",
+      "rxnav.nlm.nih.gov"
+    ]
+  }
+}
