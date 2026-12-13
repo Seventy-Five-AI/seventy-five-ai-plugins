@@ -96,8 +96,14 @@ For teams building or running health IT. None of these give legal, clinical or c
 | [terminology](plugins/terminology) | Looks up medical codes from the official free sources: ICD-10-CM diagnoses, LOINC lab tests and RxNorm drugs. SNOMED CT and CPT only through a licensed server you set up. | Developers, analysts, coders | MCP server + Skill | Claude Code; [MCP apps](#mcp-servers-fhir-toolkit-and-terminology); [skill tools](#skills) |
 | [onc-cert-tracker](plugins/onc-cert-tracker) | Maps your code, tests and docs to the ONC Health IT Certification criteria (45 CFR 170.315), shows what evidence is missing and writes a checklist with file and line references. Tracks readiness; it does not certify. | Health IT product and compliance teams | Skill | Claude Code; [skill tools](#skills) |
 | [ops-runbooks](plugins/ops-runbooks) | Four short playbooks: a blameless incident write-up that flags possible breaches for your privacy officer, a change request with risk and rollback, an EHR and payer downtime plan, and a checklist for a vendor's business associate agreement (BAA). | Health IT operations, IT and compliance staff | Skill (4) | Claude Code; [skill tools](#skills) |
+| [smart-on-fhir](plugins/smart-on-fhir) | Helps build SMART on FHIR sign-in (SMART App Launch 2.2 and Backend Services: PKCE, scopes, launch context, refresh, signed client tokens), and reviews auth changes for over-broad scopes, missing PKCE or state, unsafe token storage and missing audience checks. The review lists ranked findings with the file, line and a fix. Read-only. | Developers building SMART apps or FHIR servers | Skill + Agent | Claude Code |
+| [fhir-bulk-data](plugins/fhir-bulk-data) | Helps build and review FHIR Bulk Data `$export` servers and clients: kick-off at system, Group and Patient level, status polling, the manifest, NDJSON files, cancel and backend-services auth, with an 82-case test checklist. Written against Bulk Data IG 3.0.0. | Developers moving population-level FHIR data | Skill | Claude Code |
+| [cds-hooks](plugins/cds-hooks) | Helps build and review CDS Hooks 2.0 decision-support services: discovery, prefetch, cards with suggestions and SMART app links, feedback, and checking the EHR's signed token, with a review checklist. | Developers building clinical decision support | Skill | Claude Code |
+| [fhir-shorthand](plugins/fhir-shorthand) | Helps write and review FHIR profiles, extensions, ValueSets and examples in FHIR Shorthand (FSH), build them with SUSHI, run the HL7 IG Publisher and fix its QA report. | Implementation guide authors | Skill | Claude Code |
+| [inferno-runner](plugins/inferno-runner) | Runs the ONC Inferno test kits (US Core, (g)(10), Bulk Data) on your machine in Docker against your FHIR server, groups the failures by test and requirement, points them at the code that serves them and re-runs only the failing groups. | Teams preparing for ONC certification testing | Skill | Claude Code |
+| [clinical-ui-review](plugins/clinical-ui-review) | Reviews a screen change for accessibility defects (WCAG 2.2 AA, Section 508) and clinical display hazards: meaning shown only by colour, missing units, trailing zeros on doses, ambiguous dates, look-alike drug names, cut-off text and alert fatigue. Lists ranked findings with the file, line and a fix. Read-only; design-safety advice, not certification. | Developers and designers of clinical screens | Agent | Claude Code |
 
-Needs: fhir-toolkit and terminology need [Node.js](https://nodejs.org/) 18 or later. Nothing else to install.
+Needs: fhir-toolkit and terminology need [Node.js](https://nodejs.org/) 18 or later. inferno-runner needs Docker (with Compose) and Node.js 18 or later. fhir-shorthand needs Node.js for SUSHI, and a Java JDK to run the IG Publisher. cds-hooks' token-check example uses the `jose` package. Nothing else to install.
 
 #### What you see
 
@@ -202,6 +208,7 @@ Missing evidence
 | Plugin | What it does for you | Who it's for | Type | Works with |
 | --- | --- | --- | --- | --- |
 | [secret-safe](plugins/secret-safe) | Stops Claude from running shell commands that would print a password, token or key into the chat (for example `cat .env` or `echo $GITHUB_TOKEN`), and shows it how to use the secret without printing it. | Anyone who lets Claude run commands | Mod | Claude Code only |
+| [destructive-guard](plugins/destructive-guard) | Asks you first before Claude runs a command that cannot be undone, such as dropping a database, `prisma migrate reset`, deleting an RDS database without a final snapshot, `cdk destroy` or `terraform destroy`, force-pushing to the main branch, `git reset --hard` over unsaved work or `rm -rf` outside the project. It names the safer way. Single rules can be turned off. | Anyone who lets Claude run commands | Mod | Claude Code only |
 
 See also [phi-guard](plugins/phi-guard) under Healthcare: it blocks patient data from leaving your machine.
 
@@ -233,8 +240,9 @@ is set, print only that: test -n "$X" && echo set.
 | [worktree-subagents](plugins/worktree-subagents) | Sends the work in each git worktree (a second working copy of a repository) to its own background helper, so your main chat stays free. Refuses draft pull requests. Can push and tidy up a worktree when its session ends (off until you turn it on). | Developers who run several tasks at once | Mod + Agent | Claude Code only |
 | [issue-linked-pr](plugins/issue-linked-pr) | Makes sure every pull request links an issue. A skill finds the right issue (or opens one) and fills in `Closes #N` or `Refs #N`. In repositories you opt in, a check refuses to open a pull request without that link. | Teams with an "every PR links an issue" rule | Skill + Mod | Claude Code; the skill also works in [skill tools](#skills) |
 | [ci-quota-aware](plugins/ci-quota-aware) | When hosted CI (such as GitHub Actions) refuses to run because of billing or quota, Claude stops waiting on it. It runs the same CI steps on your machine and reports exactly what passed. | Developers on repositories with CI | Skill | Claude Code; [skill tools](#skills) |
+| [adr-keeper](plugins/adr-keeper) | Writes and maintains architecture decision records (ADRs) the way your repository already does (MADR, adr-tools, log4brains; MADR 4 if there are none yet): the next free number, the index, status changes that update both records, spike outcomes and links from the pull request and issue. | Teams that record design decisions | Skill | Claude Code |
 
-Needs: issue-linked-pr and worktree-subagents use the [GitHub CLI](https://cli.github.com/) (`gh`). worktree-subagents' session-end step needs Node.js. ci-quota-aware needs Docker only for CI jobs that start services such as a database.
+Needs: issue-linked-pr, worktree-subagents and adr-keeper (to link the record from the pull request and issue) use the [GitHub CLI](https://cli.github.com/) (`gh`). worktree-subagents' session-end step needs Node.js. ci-quota-aware needs Docker only for CI jobs that start services such as a database.
 
 #### What you see
 
@@ -309,7 +317,7 @@ Only some parts of these plugins work outside Claude Code. This section lists on
 
 | Part | Works outside Claude Code? |
 | --- | --- |
-| **Mods** (open-choices, phi-guard, secret-safe, status-band, and the checks in issue-linked-pr and worktree-subagents) | **No.** They use Claude Code's own interface and hooks. |
+| **Mods** (open-choices, phi-guard, secret-safe, destructive-guard, status-band, and the checks in issue-linked-pr and worktree-subagents) | **No.** They use Claude Code's own interface and hooks. |
 | **MCP servers** (fhir-toolkit, terminology) | **Yes**, in any app that supports local MCP servers. Instructions below. |
 | **Skills** (`SKILL.md` files) | **Yes**, in tools that support the Agent Skills format. Instructions below. |
 | **Agent** (hipaa-change-review) | **Partly.** Its instructions are plain Markdown you can use as a prompt. |

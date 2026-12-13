@@ -66,6 +66,46 @@
       "name": "ops-runbooks",
       "source": "./plugins/ops-runbooks",
       "description": "Short operations skills for health IT: a blameless incident write-up with a PHI and breach-review gate, a change request with risk tier and rollback, a payer and EHR downtime playbook and a BAA checklist for a new vendor"
+    },
+    {
+      "name": "smart-on-fhir",
+      "source": "./plugins/smart-on-fhir",
+      "description": "Build and review SMART on FHIR auth: a SMART App Launch 2.2 and Backend Services skill (PKCE, v2 scopes, launch context, refresh, private_key_jwt, JWKS) plus a read-only agent that ranks auth defects with file:line and a fix"
+    },
+    {
+      "name": "fhir-bulk-data",
+      "source": "./plugins/fhir-bulk-data",
+      "description": "Build and review FHIR Bulk Data Access ($export) servers and clients: kick-off, async status polling, manifest, NDJSON, _since/_typeFilter, cancel, requiresAccessToken and SMART Backend Services auth, with an 82-case test checklist (Bulk Data IG 3.0.0)"
+    },
+    {
+      "name": "cds-hooks",
+      "source": "./plugins/cds-hooks",
+      "description": "Build and review CDS Hooks 2.0 services: discovery, patient-view / order-select / order-sign, prefetch, cards with suggestions and SMART app links, feedback, and EHR JWT verification, with a review checklist"
+    },
+    {
+      "name": "fhir-shorthand",
+      "source": "./plugins/fhir-shorthand",
+      "description": "Write and review FHIR profiles, extensions, ValueSets and examples in FHIR Shorthand: build with SUSHI, run the HL7 IG Publisher, fix the QA report and keep examples valid against their profiles"
+    },
+    {
+      "name": "inferno-runner",
+      "source": "./plugins/inferno-runner",
+      "description": "Run ONC Inferno test kits (US Core, (g)(10), Bulk Data) locally in Docker against your FHIR server, group failures by test and requirement, trace them to your code, and re-run only the failing groups"
+    },
+    {
+      "name": "clinical-ui-review",
+      "source": "./plugins/clinical-ui-review",
+      "description": "Read-only agent that reviews a UI change for WCAG 2.2 AA / Section 508 defects and clinical display hazards (colour-only meaning, missing units, trailing zeros, ambiguous dates, look-alike drug names, truncation, alert fatigue) with ranked file:line findings and fixes"
+    },
+    {
+      "name": "destructive-guard",
+      "source": "./plugins/destructive-guard",
+      "description": "Asks before Claude runs an irreversible shell command (DB drops and resets, RDS deletes without a final snapshot, cdk/terraform destroy, force-push to the default branch, git reset --hard over uncommitted work, rm -rf outside the workspace) and names the safer way"
+    },
+    {
+      "name": "adr-keeper",
+      "source": "./plugins/adr-keeper",
+      "description": "Writes and maintains architecture decision records in your repo's existing format (MADR, adr-tools, log4brains): numbering, index, status and supersede links, spike outcomes, PR and issue links"
     }
   ]
 }
