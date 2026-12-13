@@ -1,0 +1,35 @@
+# Seventy-Five AI plugins for Claude Code
+
+The `seventy-five-ai` marketplace: Claude Code plugins, skills, agents, mods and MCP servers from Seventy-Five AI.
+
+## Plugins
+
+| Plugin | What it does |
+| --- | --- |
+| [open-choices](plugins/open-choices) | Shows the questions and decisions Claude leaves open as buttons above the prompt: press a number to pick an option, or type your own answer. |
+
+## Install
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin install open-choices --marketplace Seventy-Five-AI/seventy-five-ai-plugins
+```
+
+Answer `y` to add the marketplace, then pick a scope (user installs it for every session).
+
+From a shell:
+
+```
+claude plugin install open-choices --marketplace Seventy-Five-AI/seventy-five-ai-plugins
+```
+
+In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `Seventy-Five-AI/seventy-five-ai-plugins`, then **Add plugin**.
+
+## Adding a plugin
+
+1. Put it in its own folder under `plugins/<name>/`, with `.claude-plugin/plugin.json` whose `name` matches the folder.
+2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
+3. Run `claude plugin validate plugins/<name>` (and `claude plugin test plugins/<name>` for a mod with tests).
+
+A plugin can hold any of `skills/`, `agents/`, `commands/`, `hooks/` (including mod modules) and an `.mcp.json` for MCP servers.

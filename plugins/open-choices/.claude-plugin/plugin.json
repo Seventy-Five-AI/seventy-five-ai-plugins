@@ -1,0 +1,6 @@
+{
+  "name": "open-choices",
+  "version": "0.1.0",
+  "description": "Shows the questions and decisions Claude leaves open as buttons above the prompt: pick an option or type your own answer",
+  "types": "./types/index.d.ts"
+}

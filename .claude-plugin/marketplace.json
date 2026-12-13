@@ -1,0 +1,14 @@
+{
+  "name": "seventy-five-ai",
+  "owner": { "name": "Seventy-Five AI" },
+  "metadata": {
+    "description": "Claude Code plugins, skills, agents and mods from Seventy-Five AI"
+  },
+  "plugins": [
+    {
+      "name": "open-choices",
+      "source": "./plugins/open-choices",
+      "description": "Shows the questions and decisions Claude leaves open as buttons above the prompt: pick an option or type your own answer"
+    }
+  ]
+}

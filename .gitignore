@@ -1,0 +1,6 @@
+# Written by Claude Code when a mod loads
+.claude-plugin/types/
+plugins/*/.claude-plugin/types/
+.mcpb-cache/
+*.log
+.DS_Store
