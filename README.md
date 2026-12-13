@@ -8,6 +8,7 @@ The `seventy-five-ai` marketplace: Claude Code plugins, skills, agents, mods and
 | --- | --- |
 | [open-choices](plugins/open-choices) | Shows the questions and decisions Claude leaves open as buttons above the prompt: press a number to pick an option, or type your own answer. |
 | [phi-guard](plugins/phi-guard) | Blocks tool calls that would send protected health information out of your machine (issues, PRs, commit messages, web requests, messaging tools), and tells Claude to use synthetic data instead. |
+| [secret-safe](plugins/secret-safe) | Blocks shell commands that would print a secret into the conversation (secret-manager reads, `cat .env`, env dumps, `echo $GITHUB_TOKEN`) without tripping on text that only mentions them, and steers Claude to resolve secrets at runtime. |
 | [worktree-subagents](plugins/worktree-subagents) | Hands each git worktree's work to its own background subagent (with a `worktree-worker` agent for it), refuses draft PRs, tells Claude the next steps once a PR is open, and on session end pushes the worktree's branch and removes the clean worktree. |
 
 ## Install

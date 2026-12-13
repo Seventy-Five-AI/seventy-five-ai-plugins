@@ -1,0 +1,8 @@
+{
+  "name": "secret-safe",
+  "version": "0.1.0",
+  "description": "Blocks shell commands that would print a secret into the conversation (secret-manager reads, cat of .env or key files, env dumps, echo of *_TOKEN/*_KEY variables) and steers Claude to resolve secrets at runtime",
+  "author": { "name": "Seventy-Five AI" },
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}

@@ -21,6 +21,11 @@
       "name": "worktree-subagents",
       "source": "./plugins/worktree-subagents",
       "description": "Runs each git worktree's work in its own background subagent, refuses draft PRs, tells the agent what to do once a PR is open, and on session end pushes a worktree's branch and removes the clean worktree"
+    },
+    {
+      "name": "secret-safe",
+      "source": "./plugins/secret-safe",
+      "description": "Blocks shell commands that would print a secret into the conversation (secret-manager reads, cat of .env or key files, env dumps, echo of *_TOKEN/*_KEY variables) and steers Claude to resolve secrets at runtime"
     }
   ]
 }
