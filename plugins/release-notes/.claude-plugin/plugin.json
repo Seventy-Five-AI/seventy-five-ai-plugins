@@ -1,0 +1,7 @@
+{
+  "name": "release-notes",
+  "version": "0.1.0",
+  "description": "A skill that writes release notes and changelogs from the merged PRs and commits since the last tag: grouped by type (Conventional Commits or labels, whichever the repo uses), breaking changes with migration steps first, security fixes called out, a customer-facing and an internal version, Keep a Changelog 1.1.0 when the repo keeps a CHANGELOG.md, a semver bump suggestion, and a draft GitHub release that is never published without asking",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
