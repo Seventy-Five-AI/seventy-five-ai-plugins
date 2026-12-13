@@ -1,0 +1,40 @@
+{
+  "_comment": "Synthetic demo-checkout. POST 'slo' to /api/v1/slo, then put the returned id in place of SLO_ID and POST each entry of 'monitors' to /api/v1/monitor. Datadog caps the long window at 48h, so the ticket pair is 24h/2h at burn 3 (10% of a 30-day budget) instead of the Workbook's 3d/6h at burn 1.",
+  "slo": {
+    "type": "metric",
+    "name": "demo-checkout availability",
+    "description": "Non-5xx responses / all responses. Target 99.9% over 30 days.",
+    "query": {
+      "numerator": "sum:demo_checkout.requests{service:demo-checkout,!status_class:5xx}.as_count()",
+      "denominator": "sum:demo_checkout.requests{service:demo-checkout}.as_count()"
+    },
+    "thresholds": [{ "timeframe": "30d", "target": 99.9 }],
+    "tags": ["service:demo-checkout", "slo:checkout-availability"]
+  },
+  "monitors": [
+    {
+      "name": "demo-checkout SLO fast burn (1h/5m, 14.4x)",
+      "type": "slo alert",
+      "query": "burn_rate(\"SLO_ID\").over(\"30d\").long_window(\"1h\").short_window(\"5m\") > 14.4",
+      "message": "demo-checkout is spending 2% of its 30-day error budget per hour. Runbook: https://runbooks.example.com/demo-checkout/slo-availability @pagerduty-demo",
+      "options": { "thresholds": { "critical": 14.4 } },
+      "tags": ["service:demo-checkout", "severity:page"]
+    },
+    {
+      "name": "demo-checkout SLO fast burn (6h/30m, 6x)",
+      "type": "slo alert",
+      "query": "burn_rate(\"SLO_ID\").over(\"30d\").long_window(\"6h\").short_window(\"30m\") > 6",
+      "message": "demo-checkout is spending 5% of its 30-day error budget per 6 hours. Runbook: https://runbooks.example.com/demo-checkout/slo-availability @pagerduty-demo",
+      "options": { "thresholds": { "critical": 6 } },
+      "tags": ["service:demo-checkout", "severity:page"]
+    },
+    {
+      "name": "demo-checkout SLO slow burn (24h/2h, 3x)",
+      "type": "slo alert",
+      "query": "burn_rate(\"SLO_ID\").over(\"30d\").long_window(\"24h\").short_window(\"2h\") > 3",
+      "message": "demo-checkout has spent 10% of its 30-day error budget in a day. Open a ticket. Runbook: https://runbooks.example.com/demo-checkout/slo-availability",
+      "options": { "thresholds": { "critical": 3 } },
+      "tags": ["service:demo-checkout", "severity:ticket"]
+    }
+  ]
+}

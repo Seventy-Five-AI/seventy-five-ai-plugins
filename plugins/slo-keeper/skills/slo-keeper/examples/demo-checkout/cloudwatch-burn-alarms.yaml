@@ -1,0 +1,199 @@
+# CloudFormation: multiwindow multi-burn-rate alarms on raw CloudWatch metrics for the synthetic
+# "demo-checkout" service. SLO 99.9% / 30 days, budget 0.001.
+# Each window is one metric-math alarm (error ratio over a single period = the window);
+# composite alarms AND the long and short windows of each pair.
+# Metrics assumed: Demo/Checkout Errors and Requests (Sum), dimension Service=demo-checkout.
+# For an ALB use AWS/ApplicationELB HTTPCode_Target_5XX_Count / RequestCount with the LoadBalancer dimension.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: SLO burn-rate alarms for demo-checkout (example)
+
+Parameters:
+  PageTopicArn:
+    Type: String
+    Description: SNS topic for pages
+  TicketTopicArn:
+    Type: String
+    Description: SNS topic for tickets
+
+Resources:
+  Burn1h:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: demo-checkout-slo-burn-1h-14.4x
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.0144            # 14.4 * 0.001
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Errors, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 3600
+            Stat: Sum
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Requests, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 3600
+            Stat: Sum
+        - Id: ratio
+          Expression: FILL(errors, 0) / requests
+          Label: error ratio 1h
+          ReturnData: true
+
+  Burn5m:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: demo-checkout-slo-burn-5m-14.4x
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.0144
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Errors, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 300
+            Stat: Sum
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Requests, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 300
+            Stat: Sum
+        - Id: ratio
+          Expression: FILL(errors, 0) / requests
+          Label: error ratio 5m
+          ReturnData: true
+
+  Burn6hPage:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: demo-checkout-slo-burn-6h-6x
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.006             # 6 * 0.001
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Errors, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 21600
+            Stat: Sum
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Requests, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 21600
+            Stat: Sum
+        - Id: ratio
+          Expression: FILL(errors, 0) / requests
+          Label: error ratio 6h
+          ReturnData: true
+
+  Burn30m:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: demo-checkout-slo-burn-30m-6x
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.006
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Errors, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 1800
+            Stat: Sum
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Requests, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 1800
+            Stat: Sum
+        - Id: ratio
+          Expression: FILL(errors, 0) / requests
+          Label: error ratio 30m
+          ReturnData: true
+
+  Burn3d:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: demo-checkout-slo-burn-3d-1x
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.001             # 1 * 0.001
+      EvaluationPeriods: 1         # 259200 s x 1 = 3 days, inside the 7-day limit for periods >= 1 h
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Errors, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 259200
+            Stat: Sum
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Requests, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 259200
+            Stat: Sum
+        - Id: ratio
+          Expression: FILL(errors, 0) / requests
+          Label: error ratio 3d
+          ReturnData: true
+
+  Burn6hTicket:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: demo-checkout-slo-burn-6h-1x
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.001
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Errors, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 21600
+            Stat: Sum
+        - Id: requests
+          ReturnData: false
+          MetricStat:
+            Metric: { Namespace: Demo/Checkout, MetricName: Requests, Dimensions: [{ Name: Service, Value: demo-checkout }] }
+            Period: 21600
+            Stat: Sum
+        - Id: ratio
+          Expression: FILL(errors, 0) / requests
+          Label: error ratio 6h
+          ReturnData: true
+
+  FastBurnPage:
+    Type: AWS::CloudWatch::CompositeAlarm
+    DependsOn: [Burn1h, Burn5m, Burn6hPage, Burn30m]
+    Properties:
+      AlarmName: demo-checkout-slo-fast-burn-page
+      AlarmDescription: demo-checkout is spending 2% of its 30-day error budget per hour or 5% per 6 hours. Runbook https://runbooks.example.com/demo-checkout/slo-availability
+      AlarmRule: >-
+        (ALARM("demo-checkout-slo-burn-1h-14.4x") AND ALARM("demo-checkout-slo-burn-5m-14.4x"))
+        OR (ALARM("demo-checkout-slo-burn-6h-6x") AND ALARM("demo-checkout-slo-burn-30m-6x"))
+      AlarmActions: [!Ref PageTopicArn]
+
+  SlowBurnTicket:
+    Type: AWS::CloudWatch::CompositeAlarm
+    DependsOn: [Burn3d, Burn6hTicket]
+    Properties:
+      AlarmName: demo-checkout-slo-slow-burn-ticket
+      AlarmDescription: demo-checkout has spent 10% of its 30-day error budget over 3 days and is still above budget pace.
+      AlarmRule: ALARM("demo-checkout-slo-burn-3d-1x") AND ALARM("demo-checkout-slo-burn-6h-1x")
+      AlarmActions: [!Ref TicketTopicArn]

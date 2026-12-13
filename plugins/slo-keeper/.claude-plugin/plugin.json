@@ -1,0 +1,7 @@
+{
+  "name": "slo-keeper",
+  "version": "0.1.0",
+  "description": "Define SLIs and SLOs from real traffic, compute error budgets, and write multiwindow multi-burn-rate alerts (Google SRE Workbook parameters) for Prometheus, CloudWatch, Datadog or Grafana, with promtool-tested examples, an error-budget policy template and a monthly SLO report",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

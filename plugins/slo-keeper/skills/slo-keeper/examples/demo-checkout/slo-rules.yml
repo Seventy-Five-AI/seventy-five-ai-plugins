@@ -1,0 +1,83 @@
+# SLO rules for a synthetic service, "demo-checkout".
+# SLI: availability = non-5xx responses / all responses (http_requests_total).
+# SLO: 99.9% over a rolling 30 days -> error budget 0.1% (43.2 minutes of full outage).
+# Alerts: multiwindow, multi-burn-rate, the starting parameters from the Google SRE
+# Workbook chapter "Alerting on SLOs":
+#   page   1h  with 5m   at burn 14.4 (2% of the 30-day budget)
+#   page   6h  with 30m  at burn 6    (5%)
+#   ticket 3d  with 6h   at burn 1    (10%)
+# Check: promtool check rules slo-rules.yml && promtool test rules slo-rules.test.yml
+
+groups:
+  - name: slo-demo-checkout-availability-recording
+    rules:
+      - record: job:slo_errors_per_request:ratio_rate5m
+        expr: |
+          sum by (job) (rate(http_requests_total{job="demo-checkout",code=~"5.."}[5m]))
+          /
+          sum by (job) (rate(http_requests_total{job="demo-checkout"}[5m]))
+        labels:
+          slo: checkout-availability
+      - record: job:slo_errors_per_request:ratio_rate30m
+        expr: |
+          sum by (job) (rate(http_requests_total{job="demo-checkout",code=~"5.."}[30m]))
+          /
+          sum by (job) (rate(http_requests_total{job="demo-checkout"}[30m]))
+        labels:
+          slo: checkout-availability
+      - record: job:slo_errors_per_request:ratio_rate1h
+        expr: |
+          sum by (job) (rate(http_requests_total{job="demo-checkout",code=~"5.."}[1h]))
+          /
+          sum by (job) (rate(http_requests_total{job="demo-checkout"}[1h]))
+        labels:
+          slo: checkout-availability
+      - record: job:slo_errors_per_request:ratio_rate6h
+        expr: |
+          sum by (job) (rate(http_requests_total{job="demo-checkout",code=~"5.."}[6h]))
+          /
+          sum by (job) (rate(http_requests_total{job="demo-checkout"}[6h]))
+        labels:
+          slo: checkout-availability
+      - record: job:slo_errors_per_request:ratio_rate3d
+        expr: |
+          sum by (job) (rate(http_requests_total{job="demo-checkout",code=~"5.."}[3d]))
+          /
+          sum by (job) (rate(http_requests_total{job="demo-checkout"}[3d]))
+        labels:
+          slo: checkout-availability
+
+  - name: slo-demo-checkout-availability-alerts
+    rules:
+      - alert: CheckoutAvailabilityErrorBudgetFastBurn
+        # 0.001 is the error budget (1 - 0.999). Both windows of a pair must exceed the
+        # threshold: the long window proves it is significant, the short one that it is still happening.
+        expr: |
+          (
+              job:slo_errors_per_request:ratio_rate1h{job="demo-checkout",slo="checkout-availability"} > (14.4 * 0.001)
+            and
+              job:slo_errors_per_request:ratio_rate5m{job="demo-checkout",slo="checkout-availability"} > (14.4 * 0.001)
+          )
+          or
+          (
+              job:slo_errors_per_request:ratio_rate6h{job="demo-checkout",slo="checkout-availability"} > (6 * 0.001)
+            and
+              job:slo_errors_per_request:ratio_rate30m{job="demo-checkout",slo="checkout-availability"} > (6 * 0.001)
+          )
+        labels:
+          severity: page
+        annotations:
+          summary: "demo-checkout is burning its 30-day error budget fast"
+          description: "At this rate {{ $labels.job }} spends 2% of its monthly error budget in 1 hour or 5% in 6 hours."
+          runbook_url: "https://runbooks.example.com/demo-checkout/slo-availability"
+      - alert: CheckoutAvailabilityErrorBudgetSlowBurn
+        expr: |
+          job:slo_errors_per_request:ratio_rate3d{job="demo-checkout",slo="checkout-availability"} > (1 * 0.001)
+          and
+          job:slo_errors_per_request:ratio_rate6h{job="demo-checkout",slo="checkout-availability"} > (1 * 0.001)
+        labels:
+          severity: ticket
+        annotations:
+          summary: "demo-checkout is spending its error budget faster than it earns it"
+          description: "{{ $labels.job }} has spent 10% of its monthly error budget over 3 days and is still above budget pace."
+          runbook_url: "https://runbooks.example.com/demo-checkout/slo-availability"
