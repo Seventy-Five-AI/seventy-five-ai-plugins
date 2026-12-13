@@ -7,6 +7,7 @@ The `seventy-five-ai` marketplace: Claude Code plugins, skills, agents, mods and
 | Plugin | What it does |
 | --- | --- |
 | [open-choices](plugins/open-choices) | Shows the questions and decisions Claude leaves open as buttons above the prompt: press a number to pick an option, or type your own answer. |
+| [phi-guard](plugins/phi-guard) | Blocks tool calls that would send protected health information out of your machine (issues, PRs, commit messages, web requests, messaging tools), and tells Claude to use synthetic data instead. |
 
 ## Install
 
