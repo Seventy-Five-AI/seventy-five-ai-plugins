@@ -1,0 +1,7 @@
+{
+  "name": "inferno-runner",
+  "version": "0.1.0",
+  "description": "Run ONC Inferno test kits (US Core, the (g)(10) certification kit, Bulk Data) locally in Docker against your FHIR server: a zero-dependency script drives Inferno's JSON API, groups failures by test group and requirement, and re-runs only the failing groups; the skill points each failure at the code that serves it",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}
