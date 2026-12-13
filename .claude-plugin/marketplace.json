@@ -31,6 +31,11 @@
       "name": "status-band",
       "source": "./plugins/status-band",
       "description": "A compact band above the prompt with this session's subagents (running and finished) and the current repo's open pull requests with their check state"
+    },
+    {
+      "name": "issue-linked-pr",
+      "source": "./plugins/issue-linked-pr",
+      "description": "Every pull request links an issue: a skill that finds or opens the issue and fills Closes/Refs from the PR template, and a hook that refuses gh pr create without an issue link in repos that opt in"
     }
   ]
 }
