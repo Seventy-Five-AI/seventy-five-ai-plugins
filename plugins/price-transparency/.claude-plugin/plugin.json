@@ -1,0 +1,9 @@
+{
+  "name": "price-transparency",
+  "version": "0.1.0",
+  "description": "Validate US price transparency machine-readable files locally: hospital standard charge files against the CMS template v3.0.0 (JSON, CSV tall and wide) and health plan Transparency in Coverage files (in-network rates, allowed amounts, table of contents). Required fields, enumerations, attestation, declared version, CMS conditional rules and summary counts. Streams large files, no dependencies",
+  "author": {
+    "name": "Seventy-Five AI"
+  },
+  "license": "MIT"
+}

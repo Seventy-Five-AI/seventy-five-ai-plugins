@@ -1,0 +1,191 @@
+{
+  "hospital_name": "HTEST General Hospital",
+  "last_updated_on": "2026-11-01",
+  "version": "3.0.0",
+  "location_name": [
+    "HTEST General Hospital",
+    "HTEST Outpatient Center"
+  ],
+  "hospital_address": [
+    "100 Test Way, Testville, ZZ 00000",
+    "200 Sample Road, Testville, ZZ 00000"
+  ],
+  "type_2_npi": [
+    "9000000001",
+    "9000000002"
+  ],
+  "license_information": {
+    "license_number": "HTEST-0001",
+    "state": "CA"
+  },
+  "attestation": {
+    "attestation": "To the best of its knowledge and belief, this hospital has included all applicable standard charge information in accordance with the requirements of 45 CFR 180.50, and the information encoded is true, accurate, and complete as of the date in the file. This hospital has included all payer-specific negotiated charges in dollars that can be expressed as a dollar amount. For payer-specific negotiated charges that cannot be expressed as a dollar amount in the machine-readable file or not knowable in advance, the hospital attests that the payer-specific negotiated charge is based on a contractual algorithm, percentage or formula that precludes the provision of a dollar amount and has provided all necessary information available to the hospital for the public to be able to derive the dollar amount, including, but not limited to, the specific fee schedule or components referenced in such percentage, algorithm or formula.",
+    "confirm_attestation": true,
+    "attester_name": "HTEST Attester"
+  },
+  "standard_charge_information": [
+    {
+      "description": "Flu vaccine administration",
+      "code_information": [
+        {
+          "code": "G0008",
+          "type": "HCPCS"
+        }
+      ],
+      "standard_charges": [
+        {
+          "setting": "outpatient",
+          "gross_charge": 40,
+          "discounted_cash": 32,
+          "minimum": 22,
+          "maximum": 28,
+          "payers_information": [
+            {
+              "payer_name": "HTEST Health Plan",
+              "plan_name": "PPO",
+              "standard_charge_dollar": 28,
+              "methodology": "fee schedule"
+            },
+            {
+              "payer_name": "HTEST Mutual",
+              "plan_name": "HMO",
+              "standard_charge_dollar": 22,
+              "methodology": "fee schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Dexamethasone injection 1 mg",
+      "code_information": [
+        {
+          "code": "J1100",
+          "type": "HCPCS"
+        },
+        {
+          "code": "99999-0001-01",
+          "type": "NDC"
+        }
+      ],
+      "drug_information": {
+        "unit": 1,
+        "type": "ME"
+      },
+      "standard_charges": [
+        {
+          "setting": "outpatient",
+          "gross_charge": 12,
+          "discounted_cash": 9,
+          "minimum": 7,
+          "maximum": 7,
+          "payers_information": [
+            {
+              "payer_name": "HTEST Health Plan",
+              "plan_name": "PPO",
+              "standard_charge_percentage": 60,
+              "median_amount": 8.5,
+              "10th_percentile": 6,
+              "90th_percentile": 11,
+              "count": "1 through 10",
+              "methodology": "percent of total billed charges"
+            },
+            {
+              "payer_name": "HTEST Mutual",
+              "plan_name": "HMO",
+              "standard_charge_dollar": 7,
+              "methodology": "fee schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Knee joint replacement (inpatient case)",
+      "code_information": [
+        {
+          "code": "470",
+          "type": "MS-DRG"
+        }
+      ],
+      "standard_charges": [
+        {
+          "setting": "inpatient",
+          "gross_charge": 52000,
+          "payers_information": [
+            {
+              "payer_name": "HTEST Health Plan",
+              "plan_name": "PPO",
+              "standard_charge_algorithm": "Paid at 210% of the Medicare inpatient rate for this MS-DRG, adjusted for outliers (HTEST illustration)",
+              "median_amount": 30500,
+              "10th_percentile": 24000,
+              "90th_percentile": 41000,
+              "count": "14",
+              "methodology": "case rate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Emergency ground ambulance (basic life support)",
+      "code_information": [
+        {
+          "code": "A0428",
+          "type": "HCPCS"
+        }
+      ],
+      "standard_charges": [
+        {
+          "setting": "outpatient",
+          "gross_charge": 900,
+          "discounted_cash": 700,
+          "payers_information": [
+            {
+              "payer_name": "HTEST Mutual",
+              "plan_name": "HMO",
+              "standard_charge_percentage": 50,
+              "count": "0",
+              "methodology": "other",
+              "additional_payer_notes": "Mileage-tiered contract at 50% of billed charges; no remittances in the 12 to 15 month lookback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Cafeteria guest tray",
+      "code_information": [
+        {
+          "code": "HT-0001",
+          "type": "LOCAL"
+        }
+      ],
+      "standard_charges": [
+        {
+          "setting": "outpatient",
+          "gross_charge": 15,
+          "discounted_cash": 12
+        }
+      ]
+    }
+  ],
+  "modifier_information": [
+    {
+      "description": "Bilateral procedure",
+      "code": "50",
+      "modifier_payer_information": [
+        {
+          "payer_name": "HTEST Health Plan",
+          "plan_name": "PPO",
+          "description": "Pays 150% of the unmodified rate"
+        },
+        {
+          "payer_name": "HTEST Mutual",
+          "plan_name": "HMO",
+          "description": "Pays 150% of the unmodified rate"
+        }
+      ]
+    }
+  ]
+}

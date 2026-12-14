@@ -1,0 +1,119 @@
+{
+  "reporting_entity_name": "HTEST Health Plan",
+  "reporting_entity_type": "health insurance issuer",
+  "plan_name": "HTEST PPO",
+  "issuer_name": "HTEST Health Plan",
+  "plan_id_type": "hios",
+  "plan_id": "99999ZZ0010001",
+  "plan_market_type": "individual",
+  "last_updated_on": "2026-11-01",
+  "version": "2.0.0",
+  "provider_references": [
+    {
+      "provider_group_id": 1,
+      "network_name": [
+        "HTEST Choice"
+      ],
+      "provider_groups": [
+        {
+          "npi": [
+            9000000001,
+            9000000002
+          ],
+          "tin": {
+            "type": "ein",
+            "value": "99-0000001",
+            "business_name": "HTEST General Hospital"
+          }
+        }
+      ]
+    },
+    {
+      "provider_group_id": 2,
+      "network_name": [
+        "HTEST Choice"
+      ],
+      "provider_groups": [
+        {
+          "npi": [
+            9000000003
+          ],
+          "tin": {
+            "type": "ein",
+            "value": "99-0000002",
+            "business_name": "HTEST Clinic Group"
+          }
+        }
+      ]
+    }
+  ],
+  "in_network": [
+    {
+      "negotiation_arrangement": "ffs",
+      "name": "Flu vaccine administration",
+      "billing_code_type": "HCPCS",
+      "billing_code_type_version": "2026",
+      "billing_code": "G0008",
+      "description": "Administration of influenza vaccine",
+      "negotiated_rates": [
+        {
+          "provider_references": [
+            2
+          ],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "negotiated",
+              "negotiated_rate": 28,
+              "expiration_date": "9999-12-31",
+              "service_code": [
+                "11",
+                "22"
+              ],
+              "billing_class": "professional",
+              "setting": "outpatient"
+            }
+          ]
+        },
+        {
+          "provider_references": [
+            1
+          ],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "fee schedule",
+              "negotiated_rate": 22,
+              "expiration_date": "2027-06-30",
+              "billing_class": "institutional",
+              "setting": "outpatient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "negotiation_arrangement": "ffs",
+      "name": "Knee joint replacement",
+      "billing_code_type": "MS-DRG",
+      "billing_code_type_version": "43",
+      "billing_code": "470",
+      "description": "Major joint replacement of the lower extremity",
+      "negotiated_rates": [
+        {
+          "provider_references": [
+            1
+          ],
+          "negotiated_prices": [
+            {
+              "negotiated_type": "per diem",
+              "negotiated_rate": 4100,
+              "expiration_date": "2027-06-30",
+              "billing_class": "institutional",
+              "setting": "inpatient",
+              "additional_information": "HTEST illustration"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

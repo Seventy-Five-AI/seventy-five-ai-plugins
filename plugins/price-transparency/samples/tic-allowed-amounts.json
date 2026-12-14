@@ -1,0 +1,60 @@
+{
+  "reporting_entity_name": "HTEST Health Plan",
+  "reporting_entity_type": "health insurance issuer",
+  "plan_name": "HTEST PPO",
+  "issuer_name": "HTEST Health Plan",
+  "plan_id_type": "hios",
+  "plan_id": "99999ZZ0010001",
+  "plan_market_type": "individual",
+  "last_updated_on": "2026-11-01",
+  "version": "2.0.0",
+  "out_of_network": [
+    {
+      "name": "Office visit, established patient",
+      "billing_code_type": "HCPCS",
+      "billing_code_type_version": "2026",
+      "billing_code": "G2211",
+      "description": "Visit complexity add-on",
+      "allowed_amounts": [
+        {
+          "tin": {
+            "type": "ein",
+            "value": "99-0000003"
+          },
+          "service_code": [
+            "11"
+          ],
+          "billing_class": "professional",
+          "payments": [
+            {
+              "allowed_amount": 16.5,
+              "providers": [
+                {
+                  "billed_charge": 40,
+                  "npi": [
+                    9000000004
+                  ]
+                }
+              ]
+            },
+            {
+              "allowed_amount": 18,
+              "billing_code_modifier": [
+                "25"
+              ],
+              "providers": [
+                {
+                  "billed_charge": 45,
+                  "npi": [
+                    9000000004,
+                    9000000005
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

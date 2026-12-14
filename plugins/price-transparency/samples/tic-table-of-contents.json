@@ -1,0 +1,47 @@
+{
+  "reporting_entity_name": "HTEST Health Plan",
+  "reporting_entity_type": "health insurance issuer",
+  "last_updated_on": "2026-11-01",
+  "version": "2.0.0",
+  "reporting_structure": [
+    {
+      "reporting_plans": [
+        {
+          "plan_name": "HTEST PPO",
+          "plan_id_type": "hios",
+          "plan_id": "99999ZZ0010001",
+          "plan_market_type": "individual",
+          "issuer_name": "HTEST Health Plan"
+        }
+      ],
+      "in_network_files": [
+        {
+          "description": "HTEST PPO in-network rates",
+          "location": "https://example.com/htest/2026-11-01_htest_in-network-rates.json.gz"
+        }
+      ],
+      "allowed_amount_file": {
+        "description": "HTEST PPO allowed amounts",
+        "location": "https://example.com/htest/2026-11-01_htest_allowed-amounts.json.gz"
+      }
+    },
+    {
+      "reporting_plans": [
+        {
+          "plan_name": "HTEST Employer Group",
+          "plan_id_type": "ein",
+          "plan_id": "99-0000009",
+          "plan_sponsor_name": "HTEST Widgets Co",
+          "plan_market_type": "group",
+          "issuer_name": "HTEST Health Plan"
+        }
+      ],
+      "in_network_files": [
+        {
+          "description": "HTEST group in-network rates",
+          "location": "https://example.com/htest/2026-11-01_htest_group_in-network-rates.json.gz"
+        }
+      ]
+    }
+  ]
+}
