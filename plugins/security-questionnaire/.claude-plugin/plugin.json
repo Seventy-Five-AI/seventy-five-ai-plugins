@@ -1,0 +1,7 @@
+{
+  "name": "security-questionnaire",
+  "version": "0.1.0",
+  "description": "A skill that drafts answers to customer security questionnaires (SIG Lite or Core workbooks, CAIQ, custom xlsx, csv or docx) from your own policies, docs, code and infrastructure config: each answer cites the file and line behind it, unknowns and policy-vs-code conflicts go to a human, no control is claimed without evidence, and approved answers are kept in a reusable library",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT"
+}

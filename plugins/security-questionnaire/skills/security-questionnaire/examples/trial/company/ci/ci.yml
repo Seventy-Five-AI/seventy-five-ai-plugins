@@ -1,0 +1,11 @@
+# Synthetic CI workflow for the security-questionnaire trial. Example Test Co is fictional.
+name: ci
+on: [pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test
