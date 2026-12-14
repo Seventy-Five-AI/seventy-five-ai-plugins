@@ -5,9 +5,10 @@ import { findDestructive, RULES, type Finding } from './detect'
 // Cheap first pass: a command with none of these words can't match any rule.
 const MAYBE = /drop|truncate|prisma|delete-|s3|destroy|push|reset|clean|rm|ri\b|del|erase|rd\b|remove-item/i
 
-export function describe(found: Finding[]): string {
-  const lines = found.map(f => `This command ${f.what}. Safer: ${f.alt}. (rule ${f.rule})`)
-  return `destructive-guard: ${lines.join(' ')} This cannot be undone, so it needs your go-ahead.`
+export function describe(found: Finding[], command: string): string {
+  const lines = found.map(f => `This command ${f.what}. Safer: ${f.alt}. (rule ${f.rule})`).join(' ')
+  if (found.every(f => f.unsure)) return `destructive-guard: ${lines} This cannot be undone, so it needs your go-ahead.`
+  return `destructive-guard blocked this: ${lines} This cannot be undone, so Claude does not run it. Tell the person what it would destroy and the safer way. If they still want it, they run it themselves by typing \`! ${command}\` at the prompt, or turn rule ${[...new Set(found.map(f => f.rule))].join(', ')} off in the plugin's disabledRules setting. Do not retry it or reach the same result another way.`
 }
 
 export const register: Register = (on, options) => {
@@ -17,7 +18,9 @@ export const register: Register = (on, options) => {
       .filter(r => (RULES as readonly string[]).includes(r)),
   )
 
-  // An ask, not a deny: the person sees why and the safer way, and can still let it run.
+  // A deny when it is sure: a person's ask can be approved by a stray Esc as the dialog
+  // opens (reproduced on 2.1.346), and the dialog does not show the reason. An ask only
+  // when it could not check (git status failed), where blocking outright would be wrong.
   on('tool.check', async ($, e, next) => {
     const verdict = await next(e)
     if ((e.tool !== 'Bash' && e.tool !== 'PowerShell') || verdict.decision === 'deny') return verdict
@@ -36,6 +39,7 @@ export const register: Register = (on, options) => {
         return { code: r.exitCode, out: r.stdout }
       },
     })
-    return found.length ? { decision: 'ask', reason: describe(found) } : verdict
+    if (!found.length) return verdict
+    return { decision: found.some(f => !f.unsure) ? 'deny' : 'ask', reason: describe(found, command) }
   }).catch(() => ({ decision: 'ask', reason: 'destructive-guard could not check this command, so it asks first.' }))
 }
