@@ -214,7 +214,24 @@ function mapPatient(pid, dt) {
   });
 }
 
-function mapEncounter(pv1, event, patientRef, dt) {
+// XCN to Practitioner (v2-to-FHIR XCN[Practitioner]): 1 id, 2 family, 3 given, 4 middle, 5 suffix, 6 prefix, 9 authority, 13 id type.
+function mapPractitioner([id, family, given, middle, suffix, prefix, , , auth, , , , type]) {
+  return clean({
+    resourceType: 'Practitioner',
+    identifier: id ? [{
+      value: id,
+      system: auth ? `urn:hl7v2:assigning-authority:${auth.replace(/\s+/g, '-')}` : undefined,
+      type: type ? { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/v2-0203', code: type }] } : undefined,
+    }] : undefined,
+    name: family || given ? [{ family, given: [given, middle].filter(Boolean), suffix: suffix ? [suffix] : undefined, prefix: prefix ? [prefix] : undefined }] : undefined,
+  });
+}
+
+// PV1 fields mapEncounter reads; any other field with a value is named in a warning. PV1-1 is only a set ID.
+const PV1_MAPPED = new Set([1, 2, 3, 7, 10, 19, 44, 45]);
+const PV1_NAMES = { 4: 'admission type', 5: 'preadmit number', 6: 'prior location', 8: 'referring doctor', 9: 'consulting doctor', 11: 'temporary location', 14: 'admit source', 17: 'admitting doctor', 18: 'patient type', 20: 'financial class', 36: 'discharge disposition', 37: 'discharged to', 39: 'servicing facility', 41: 'account status', 42: 'pending location', 43: 'prior temporary location' };
+
+function mapEncounter(pv1, event, patientRef, dt, practitionerRefs = []) {
   const cls = CLASS[pv1.field(2)] || ['AMB', 'ambulatory'];
   const start = dt(pv1.field(44));
   const end = dt(pv1.field(45));
@@ -228,6 +245,15 @@ function mapEncounter(pv1, event, patientRef, dt) {
     subject: { reference: patientRef },
     period: start || end ? { start, end } : undefined,
     location: loc ? [{ location: { display: loc } }] : undefined,
+    participant: practitionerRefs.map((reference) => ({
+      type: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/v3-ParticipationType', code: 'ATND', display: 'attender' }] }],
+      individual: { reference },
+    })),
+    // PV1-10 hospital service, HL7 table 0069; a CWE.3 naming another table gets no system.
+    serviceType: pv1.comp(10, 1) ? clean({
+      coding: [{ system: !pv1.comp(10, 3) || /^HL70069$/i.test(pv1.comp(10, 3)) ? 'http://terminology.hl7.org/CodeSystem/v2-0069' : undefined, code: pv1.comp(10, 1), display: pv1.comp(10, 2) }],
+      text: pv1.comp(10, 2),
+    }) : undefined,
   });
 }
 
@@ -284,7 +310,13 @@ export function hl7ToFhir(text, { timezone = 'Z' } = {}) {
   const patientRef = push(mapPatient(pid, dt));
   const pv1 = msg.get('PV1');
   let encounterRef;
-  if (pv1) encounterRef = push(mapEncounter(pv1, type === 'ADT' ? event : '', patientRef, dt));
+  if (pv1) {
+    const practitionerRefs = pv1.reps(7).filter((x) => x[0] || x[1]).map((x) => push(mapPractitioner(x)));
+    encounterRef = push(mapEncounter(pv1, type === 'ADT' ? event : '', patientRef, dt, practitionerRefs));
+    const skipped = [];
+    for (let n = 1; n <= 52; n++) if (!PV1_MAPPED.has(n) && pv1.field(n) !== '') skipped.push(PV1_NAMES[n] ? `PV1-${n} (${PV1_NAMES[n]})` : `PV1-${n}`);
+    if (skipped.length) warnings.push(`PV1 fields not mapped, so not in the Encounter: ${skipped.join(', ')}`);
+  }
   else if (type === 'ADT') warnings.push('no PV1 segment, so no Encounter was made');
 
   if (type === 'ORU') {

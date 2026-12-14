@@ -64,6 +64,28 @@ test('ADT^A01 maps to Patient + in-progress inpatient Encounter', () => {
   assert.deepEqual(validateResource(bundle).issues.filter((i) => i.severity === 'error'), []);
 });
 
+test('PV1-7 attending becomes an ATND participant, PV1-10 a serviceType, other PV1 fields a warning', () => {
+  const pv1 = 'PV1|1|I|WARD1^101^A||||SYN0042^Placeholt^Briar^J^^Dr^^^SYNTHHOSP^^^^NPI~SYN0043^Mockridge^Hale|SYN0050^Fauxley^Corvin||MED^Medical Service^HL70069||||||||VN0001|||||||||||||||||||||||||20260101113000';
+  const { bundle, warnings } = hl7ToFhir(ADT.replace(/PV1\|[^\r]*/, pv1), { timezone: '-05:00' });
+  const byType = (t) => bundle.entry.filter((e) => e.resource.resourceType === t);
+  const docs = byType('Practitioner');
+  assert.equal(docs.length, 2);
+  assert.deepEqual(docs[0].resource.name, [{ family: 'Placeholt', given: ['Briar', 'J'], prefix: ['Dr'] }]);
+  assert.equal(docs[0].resource.identifier[0].value, 'SYN0042');
+  assert.equal(docs[0].resource.identifier[0].system, 'urn:hl7v2:assigning-authority:SYNTHHOSP');
+  assert.equal(docs[0].resource.identifier[0].type.coding[0].code, 'NPI');
+  const enc = byType('Encounter')[0].resource;
+  assert.deepEqual(enc.participant.map((p) => p.individual.reference), docs.map((d) => d.fullUrl));
+  assert.deepEqual(enc.participant[0].type[0].coding[0], { system: 'http://terminology.hl7.org/CodeSystem/v3-ParticipationType', code: 'ATND', display: 'attender' });
+  assert.deepEqual(enc.serviceType, { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/v2-0069', code: 'MED', display: 'Medical Service' }], text: 'Medical Service' });
+  const w = warnings.find((x) => x.startsWith('PV1 fields not mapped'));
+  assert.match(w, /PV1-8 \(referring doctor\)/);
+  assert.doesNotMatch(w, /PV1-(1|2|3|7|10|19|44)\b/);
+  assert.doesNotMatch(w, /Fauxley/); // names fields, never values
+  assert.deepEqual(validateResource(bundle).issues.filter((i) => i.severity === 'error'), []);
+  assert.ok(!hl7ToFhir(ADT).warnings.some((x) => x.startsWith('PV1 fields')));
+});
+
 test('ORU^R01 maps to DiagnosticReport + Observations', () => {
   const { bundle, warnings } = hl7ToFhir(ORU);
   const types = bundle.entry.map((e) => e.resource.resourceType);

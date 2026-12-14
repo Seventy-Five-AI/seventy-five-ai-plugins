@@ -1,6 +1,6 @@
 {
   "name": "fhir-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "FHIR R4 tools for Claude: validate resources, map HL7 v2 ADT and ORU messages to FHIR bundles, generate synthetic test patients and search a FHIR server (the public HAPI sandbox by default). Synthetic data only",
   "author": {
     "name": "Seventy-Five AI"

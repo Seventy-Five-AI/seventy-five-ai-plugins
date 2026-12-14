@@ -36,7 +36,7 @@ memory, and check what you build with `fhir_validate` before handing it over.
 
 - **Mapping a v2 message:** run `hl7v2_to_fhir`, read its `warnings`, then `fhir_validate` the
   bundle. Report anything the mapping dropped (segments other than MSH, PID, PV1, OBR, OBX are
-  not mapped).
+  not mapped, and the warnings name any PV1 field it skipped).
 - **Building fixtures:** `synthetic_patients` with a seed, then build Encounters, Observations and
   so on that reference them, and validate the whole Bundle.
 - **Exploring a server:** start with `_summary=count` to size a query, then narrow with search

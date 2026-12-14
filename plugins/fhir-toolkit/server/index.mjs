@@ -20,7 +20,7 @@ const TOOLS = [
   {
     name: 'hl7v2_to_fhir',
     description:
-      'Map an HL7 v2 message to a FHIR R4 transaction Bundle. ADT (A01, A03, A04, A05, A08, A11, A14) gives Patient and Encounter; ORU^R01 gives Patient, Encounter, DiagnosticReport per OBR and Observation per OBX.',
+      'Map an HL7 v2 message to a FHIR R4 transaction Bundle. ADT (A01, A03, A04, A05, A08, A11, A14) gives Patient and Encounter (PV1-7 attending as Practitioner participant, PV1-10 as serviceType; other PV1 fields are listed in warnings); ORU^R01 gives Patient, Encounter, DiagnosticReport per OBR and Observation per OBX.',
     inputSchema: {
       type: 'object',
       properties: {
