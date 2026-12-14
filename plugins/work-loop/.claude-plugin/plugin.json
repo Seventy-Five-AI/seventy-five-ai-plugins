@@ -1,0 +1,22 @@
+{
+  "name": "work-loop",
+  "version": "0.1.0",
+  "description": "Run a queue of work in the background: a skill sets up a JSON state file, a brief and a session cron that reconciles finished items, keeps at most K builder subagents active, resumes stalled ones and brings decisions to you; a band above the prompt shows the loop's state",
+  "author": { "name": "Seventy-Five AI" },
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "userConfig": {
+    "stateFile": {
+      "type": "string",
+      "title": "Loop state file",
+      "description": "The work-loop state file the band reads, relative to the session's folder or absolute. Empty turns the band off.",
+      "default": ".claude/work-loop/state.json"
+    },
+    "refreshSeconds": {
+      "type": "number",
+      "title": "Band refresh interval (seconds)",
+      "description": "How often to read the state file. A turn's end also reads it.",
+      "default": 20
+    }
+  }
+}
