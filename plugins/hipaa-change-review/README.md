@@ -36,8 +36,14 @@ or, before the marketplace is added:
 
 ## Use
 
-Ask for it, for example "review my branch for HIPAA problems" or "run hipaa-change-review on PR
-212". Claude can also call it on its own before opening a PR that touches patient data.
+Ask for it in your own words, for example:
+
+- "review my branch for HIPAA problems"
+- "check my changes for PHI leaks"
+- "run hipaa-change-review on my branch"
+
+Claude can also call it on its own before opening a PR that touches patient data. Findings give
+paths relative to the repository root.
 
 ## Config
 

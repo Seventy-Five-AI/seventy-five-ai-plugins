@@ -1,6 +1,6 @@
 {
   "name": "hipaa-change-review",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A read-only review agent that checks a diff for HIPAA-relevant defects (missing audit logs on PHI access, PHI in logs, errors, URLs or analytics, missing authorization, unencrypted storage or transport, open-ended retention, real-looking PHI in fixtures) and returns ranked findings with file:line and a fix",
   "author": { "name": "Seventy-Five AI" },
   "license": "MIT"
