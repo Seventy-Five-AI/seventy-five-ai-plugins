@@ -45,14 +45,15 @@ dev or prod.
 
 ## Use
 
-Ask for it, for example:
+Ask for it in your own words, for example:
 
 - "Review my Terraform branch for security problems."
-- "Run iac-review on PR 88."
+- "Run iac-review on my branch."
 - "Here is `plan.txt` from `terraform plan`. Is it safe to apply?"
 - "Check the CDK stack change and this `cdk diff` output before I deploy."
 
 Claude can also call it on its own after changing infrastructure code and before opening a PR.
+Findings give paths relative to the repository root.
 
 ## Config
 
