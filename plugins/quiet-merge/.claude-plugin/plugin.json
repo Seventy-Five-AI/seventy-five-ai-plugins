@@ -1,7 +1,7 @@
 {
   "name": "quiet-merge",
   "version": "0.1.0",
-  "description": "Opt-in per repository: arms GitHub auto-merge on your open pull requests once they are quiet, have no unresolved review threads, no hold label and passing required checks. Never merges directly; branch protection still decides",
+  "description": "Opt-in per repository: arms GitHub auto-merge on your open pull requests once they are quiet, have no unresolved review threads, no hold label and passing required checks. Never merges directly unless you turn on mergeWhenReady; branch protection still applies",
   "author": { "name": "Seventy-Five AI" },
   "license": "MIT",
   "userConfig": {
@@ -29,6 +29,12 @@
       "description": "The merge method auto-merge uses. The repository must allow it.",
       "options": ["squash", "merge", "rebase"],
       "default": "squash"
+    },
+    "mergeWhenReady": {
+      "type": "boolean",
+      "title": "Merge when ready",
+      "description": "Off: a quiet PR GitHub could merge now is only reported READY. On: quiet-merge merges it directly, with the merge method and the head commit it checked.",
+      "default": false
     },
     "intervalMinutes": {
       "type": "number",

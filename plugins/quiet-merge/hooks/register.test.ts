@@ -40,6 +40,8 @@ const CHECKS: Record<number, Check[]> = {
   108: [run('build', null, true, 'IN_PROGRESS'), ctx('ci/lint', 'PENDING')],
   109: [run('build', 'SUCCESS')],
   111: [run('build', 'SKIPPED')],
+  113: [run('build', 'SUCCESS')],
+  114: [run('build', 'FAILURE')],
 }
 const listBody = (nodes: Pr[]) => JSON.stringify({ data: { viewer: { login: 'dev-a' }, repository: { pullRequests: { nodes } } } })
 const checksBody = (n: number) => JSON.stringify({ data: { repository: { pullRequest: { commits: { nodes: [{ commit: { statusCheckRollup: { contexts: { nodes: CHECKS[n] ?? [] } } } }] } } } } })
@@ -55,13 +57,17 @@ function github(on: On, list: Answer | 'missing' = { exitCode: 0, stdout: listBo
     expect(argv.slice(0, 3)).toEqual(['gh', 'api', 'graphql'])
     const query = argv[4] ?? ''
     const vars = Object.fromEntries(argv.slice(5).filter((_, i) => i % 2).map(a => a.split(/=(.*)/s).slice(0, 2)))
-    const kind = query.includes('enablePullRequestAutoMerge') ? 'arm' : query.includes('statusCheckRollup') ? 'checks' : 'list'
+    const kind = query.includes('enablePullRequestAutoMerge') ? 'arm' : query.includes('mergePullRequest') ? 'merge'
+      : query.includes('statusCheckRollup') ? 'checks' : 'list'
     calls.push({ kind, vars })
     let answer: Answer
     if (kind === 'list') {
       if (list === 'missing') throw new Error('spawn gh ENOENT')
       answer = list
     } else if (kind === 'checks') answer = { exitCode: 0, stdout: checksBody(Number(vars.number)) }
+    else if (kind === 'merge' && vars.id === 'PR_test113')
+      answer = { exitCode: 1, stdout: JSON.stringify({ data: null, errors: [{ message: 'Head branch was modified. Review and try the merge again.' }] }) }
+    else if (kind === 'merge') answer = { exitCode: 0, stdout: JSON.stringify({ data: { mergePullRequest: { pullRequest: { number: 1 } } } }) }
     else if (vars.id === 'PR_test111')
       answer = { exitCode: 1, stdout: JSON.stringify({ data: null, errors: [{ message: 'Auto merge is not allowed for this repository' }] }), stderr: 'gh: Auto merge is not allowed for this repository' }
     else answer = { exitCode: 0, stdout: JSON.stringify({ data: { enablePullRequestAutoMerge: { pullRequest: { number: 1 } } } }) }
@@ -131,6 +137,45 @@ test('a sweep arms only quiet, clean-threaded, passing PRs by allowed authors', 
     { id: 'PR_test101', method: 'SQUASH', oid: 'abc101' },
     { id: 'PR_test111', method: 'SQUASH', oid: 'abc111' },
   ])
+  // mergeWhenReady is off by default: the READY PR (#109) is not merged.
+  expect(calls.some(c => c.kind === 'merge')).toBe(false)
+})
+
+const READY_PRS = [
+  pr(109, { mergeStateStatus: 'CLEAN' }),
+  pr(113, { mergeStateStatus: 'CLEAN' }),
+  pr(114, { mergeStateStatus: 'UNSTABLE' }),
+  pr(115, { mergeStateStatus: 'CLEAN', comments: { nodes: [{ createdAt: '2026-12-13T08:45:00Z' }] } }),
+  pr(116, { mergeStateStatus: 'CLEAN', labels: { nodes: [{ name: 'hold' }] } }),
+  pr(101),
+]
+
+test('mergeWhenReady merges a quiet mergeable PR with the checked head, and only that', { options: { ...REPOS, mergeWhenReady: true, mergeMethod: 'merge' } }, async ($, on) => {
+  mock.clock(on, { now: NOW })
+  const calls = github(on, { exitCode: 0, stdout: listBody(READY_PRS) })
+  await start($)
+  expect((await command($)).text.split('\n')).toEqual([
+    'MERGED example-org/app#109 Change 109',
+    'MERGE_FAILED example-org/app#113 Change 113: Head branch was modified. Review and try the merge again.',
+    'WAITING example-org/app#114 Change 114 (required check failed: build)',
+    'WAITING example-org/app#115 Change 115 (quiet 15m of 30m)',
+    'ARMED example-org/app#101 Change 101',
+  ])
+  expect(calls.filter(c => c.kind === 'merge').map(c => c.vars)).toEqual([
+    { id: 'PR_test109', method: 'MERGE', oid: 'abc109' },
+    { id: 'PR_test113', method: 'MERGE', oid: 'abc113' },
+  ])
+  expect(calls.filter(c => c.kind === 'arm').map(c => c.vars.id)).toEqual(['PR_test101'])
+})
+
+test('mergeWhenReady with dry merges nothing', { options: { ...REPOS, mergeWhenReady: true } }, async ($, on) => {
+  mock.clock(on, { now: NOW })
+  const calls = github(on, { exitCode: 0, stdout: listBody(READY_PRS) })
+  await start($)
+  const text = (await command($, 'dry')).text
+  expect(text).toContain('WOULD_MERGE example-org/app#109 Change 109')
+  expect(text).toContain('WOULD_ARM example-org/app#101 Change 101')
+  expect(calls.some(c => c.kind === 'merge' || c.kind === 'arm')).toBe(false)
 })
 
 test('dry arms nothing', { options: REPOS }, async ($, on) => {

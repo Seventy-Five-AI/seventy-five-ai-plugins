@@ -29,7 +29,7 @@ const PASSED = new Set(['SUCCESS', 'NEUTRAL', 'SKIPPED'])
 const PENDING = new Set(['PENDING', 'EXPECTED'])
 // The states in which GitHub merges at once rather than arming auto-merge.
 const MERGEABLE_NOW = new Set(['CLEAN', 'HAS_HOOKS', 'UNSTABLE'])
-const TOASTED = new Set(['ARMED', 'ARM_FAILED', 'READY'])
+const TOASTED = new Set(['ARMED', 'ARM_FAILED', 'READY', 'MERGED', 'MERGE_FAILED'])
 
 const LIST = `query($owner:String!,$name:String!){viewer{login} repository(owner:$owner,name:$name){
 pullRequests(states:OPEN,first:50,orderBy:{field:CREATED_AT,direction:DESC}){nodes{
@@ -46,6 +46,10 @@ commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100){nodes{__typen
 // and expectedHeadOid refuses it if a commit landed after the checks were read.
 const ARM = `mutation($id:ID!,$method:PullRequestMergeMethod!,$oid:GitObjectID!){
 enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:$method,expectedHeadOid:$oid}){pullRequest{number}}}`
+
+// Only with mergeWhenReady on, for a PR GitHub could merge now. Same head guard.
+const MERGE = `mutation($id:ID!,$method:PullRequestMergeMethod!,$oid:GitObjectID!){
+mergePullRequest(input:{pullRequestId:$id,mergeMethod:$method,expectedHeadOid:$oid}){pullRequest{number}}}`
 
 export const parseList = (value: unknown) => String(value ?? '').split(/[\s,]+/).filter(Boolean)
 
@@ -99,7 +103,7 @@ async function gh($: EngineInterface, argv: string[]): Promise<any> {
 
 const firstLine = (e: unknown) => (e instanceof Error ? e.message : String(e)).split('\n')[0]
 
-type Config = { repos: string[]; authors: string[]; quietMinutes: number; method: string }
+type Config = { repos: string[]; authors: string[]; quietMinutes: number; method: string; mergeWhenReady: boolean }
 
 export async function sweep($: EngineInterface, cfg: Config, isDry: boolean): Promise<string[]> {
   const lines: string[] = []
@@ -119,12 +123,14 @@ export async function sweep($: EngineInterface, cfg: Config, isDry: boolean): Pr
           v = gate(c.repository.pullRequest.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? [], pr.mergeStateStatus)
         } catch (e) { lines.push(`ERROR ${tag}: ${firstLine(e)}`); continue }
       }
-      if (v.state !== 'ARM') { lines.push(`${v.state} ${tag}${v.why ? ` (${v.why})` : ''}`); continue }
-      if (isDry) { lines.push(`WOULD_ARM ${tag}`); continue }
+      const isMerge = v.state === 'READY' && cfg.mergeWhenReady
+      if (v.state !== 'ARM' && !isMerge) { lines.push(`${v.state} ${tag}${v.why ? ` (${v.why})` : ''}`); continue }
+      const [verb, query] = isMerge ? ['MERGE', MERGE] : ['ARM', ARM]
+      if (isDry) { lines.push(`WOULD_${verb} ${tag}`); continue }
       try {
-        await gh($, graphql(ARM, { id: pr.id, method: cfg.method, oid: pr.headRefOid }))
-        lines.push(`ARMED ${tag}`)
-      } catch (e) { lines.push(`ARM_FAILED ${tag}: ${firstLine(e)}`) }
+        await gh($, graphql(query, { id: pr.id, method: cfg.method, oid: pr.headRefOid }))
+        lines.push(`${isMerge ? 'MERGED' : 'ARMED'} ${tag}`)
+      } catch (e) { lines.push(`${verb}_FAILED ${tag}: ${firstLine(e)}`) }
     }
   }
   return lines
@@ -146,6 +152,7 @@ export const register: Register = (on, options) => {
     authors: parseList(options.authors || '@me'),
     quietMinutes: Math.max(0, Number(options.quietMinutes ?? 30)),
     method: METHOD[options.mergeMethod as keyof typeof METHOD] ?? 'SQUASH',
+    mergeWhenReady: options.mergeWhenReady === true,
   }
   const everyMin = Number(options.intervalMinutes ?? 10)
   on('session.start', async ($, e, next) => {
