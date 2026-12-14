@@ -1,0 +1,40 @@
+{
+  "name": "quiet-merge",
+  "version": "0.1.0",
+  "description": "Opt-in per repository: arms GitHub auto-merge on your open pull requests once they are quiet, have no unresolved review threads, no hold label and passing required checks. Never merges directly; branch protection still decides",
+  "author": { "name": "Seventy-Five AI" },
+  "license": "MIT",
+  "userConfig": {
+    "repos": {
+      "type": "string",
+      "title": "Repositories",
+      "description": "owner/name of each repository to watch, separated by commas or spaces. Empty (the default) keeps quiet-merge off.",
+      "default": ""
+    },
+    "authors": {
+      "type": "string",
+      "title": "Allowed PR authors",
+      "description": "GitHub logins whose PRs may be armed, separated by commas or spaces. @me is the account gh is signed in as; * allows every author.",
+      "default": "@me"
+    },
+    "quietMinutes": {
+      "type": "number",
+      "title": "Quiet minutes",
+      "description": "Minutes with no new commit, comment or review before a PR is armed.",
+      "default": 30
+    },
+    "mergeMethod": {
+      "type": "string",
+      "title": "Merge method",
+      "description": "The merge method auto-merge uses. The repository must allow it.",
+      "options": ["squash", "merge", "rebase"],
+      "default": "squash"
+    },
+    "intervalMinutes": {
+      "type": "number",
+      "title": "Sweep interval (minutes)",
+      "description": "How often to sweep while a session is open. 0: only when you run /quiet-merge. At least 5 otherwise.",
+      "default": 10
+    }
+  }
+}
