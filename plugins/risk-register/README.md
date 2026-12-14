@@ -25,24 +25,25 @@ The skill then:
    existing controls with evidence, likelihood and impact (1-5), score (1-25), SRA level,
    treatment, plan, owner, due date, status and review date.
 4. **Checks the result**: scores recomputed, every ePHI asset and every SRA Tool section
-   covered, no High risk accepted without a named executive, no PHI or secrets in the file.
+   covered, no High or Critical risk accepted without a named executive, no PHI or secrets in the file.
 5. **Reports** counts by level, the top five risks, overdue reviews and open questions.
 
 ## Scoring
 
 5x5: likelihood 1-5 x impact 1-5 = score 1-25, rated on residual risk (with today's
-controls). A column maps each score to the Low / Moderate / High words used by the HHS SRA
+controls). A column maps each score to the Low / Moderate / High / Critical levels used by the HHS SRA
 Tool:
 
 | Score | SRA level | Default review |
 | --- | --- | --- |
 | 1-4 | Low | 365 days |
 | 5-12 | Moderate | 180 days |
-| 15-25 | High | 90 days |
+| 15-16 | High | 90 days |
+| 20-25 | Critical | 30 days |
 
 **These boundaries are ours (Seventy-Five AI), not HHS's.** The Security Rule prescribes no
 scoring method, and the SRA Tool uses its own three-point likelihood and impact inputs and its
-own rating key, which also has a fourth level, Critical, that this register does not use. The
+own rating key, so a row's level here may differ from the level the tool would give. The
 scale definitions are in `skills/risk-register/references/scoring.md`.
 
 ## Install

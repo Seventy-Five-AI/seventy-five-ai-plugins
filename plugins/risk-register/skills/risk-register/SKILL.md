@@ -1,6 +1,6 @@
 ---
 name: risk-register
-description: This skill should be used when the user asks to "build a risk register", "update our risk register", "do a HIPAA risk analysis", "security risk assessment for HIPAA", "SRA", "164.308(a)(1)(ii)(A)", "risk analysis for ePHI", "score these risks", "likelihood and impact", "what are our top risks", "which risks are overdue for review", or "operational risk register" for any company. Finds an existing register first, then builds or updates one in Markdown or CSV with assets, threats, vulnerabilities, 5x5 likelihood x impact, existing controls, residual risk, treatment, owner and review date, mapping each score to the HHS SRA Tool's Low / Moderate / High levels.
+description: This skill should be used when the user asks to "build a risk register", "update our risk register", "do a HIPAA risk analysis", "security risk assessment for HIPAA", "SRA", "164.308(a)(1)(ii)(A)", "risk analysis for ePHI", "score these risks", "likelihood and impact", "what are our top risks", "which risks are overdue for review", or "operational risk register" for any company. Finds an existing register first, then builds or updates one in Markdown or CSV with assets, threats, vulnerabilities, 5x5 likelihood x impact, existing controls, residual risk, treatment, owner and review date, mapping each score to the HHS SRA Tool's Low / Moderate / High / Critical levels.
 ---
 
 # Risk register
@@ -90,7 +90,7 @@ vulnerabilities to make a row look smaller):
    issue-sized steps ("enforce MFA on the admin console; owner IT lead; due 2027-02-01"), not
    "improve security". For `mitigate`, a target L, I and score.
 7. `owner`, `due_date`, `status` (`open`, `in progress`, `treated`, `accepted`, `closed`).
-8. `review_date` from the level (High 90 days, Moderate 180, Low 365) unless the user's
+8. `review_date` from the level (Critical 30 days, High 90, Moderate 180, Low 365) unless the user's
    policy says otherwise; `last_reviewed` today when the row was reviewed.
 9. For HIPAA rows, `sra_section` (1-7) and `cfr_ref`.
 
@@ -104,9 +104,10 @@ break, and write dates as `YYYY-MM-DD`.
 - HIPAA: every asset with `holds_ephi` yes or unknown has at least one risk row; every SRA
   Tool section has a row or a reason in the coverage table; the six-year documentation
   retention is noted in the header or a policy row.
-- No High residual risk has `accept` without a named executive and a review within 90 days.
+- No High or Critical residual risk has `accept` without a named executive and a review
+  within 90 days (30 for Critical).
 - No PHI, secrets or internal hostnames in the file.
-- Update the summary counts, top five risks (by residual score, then impact), overdue reviews
+- Update the summary counts by level, top five risks (by residual score, then impact), overdue reviews
   (review date before today) and treatments past due, and add a change-log line.
 
 ### 5. Report back

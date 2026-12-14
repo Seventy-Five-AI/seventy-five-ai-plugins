@@ -20,7 +20,8 @@
 
 | SRA level | Open risks | Overdue reviews | Treatments past due |
 | --- | --- | --- | --- |
-| High (15-25) | | | |
+| Critical (20-25) | | | |
+| High (15-16) | | | |
 | Moderate (5-12) | | | |
 | Low (1-4) | | | |
 
@@ -67,8 +68,8 @@ a note.
 ## Scoring
 
 Likelihood and impact 1-5 (definitions below); score = L x I. SRA level: 1-4 Low, 5-12
-Moderate, 15-25 High. These bands are Seventy-Five AI's, not HHS's; the HHS SRA Tool uses its
-own rating key and also has a Critical level, which this register does not use.
+Moderate, 15-16 High, 20-25 Critical. These bands are Seventy-Five AI's, not HHS's; the HHS SRA
+Tool uses the same four level names but its own rating key.
 {{paste or link the likelihood and impact tables actually used}}
 
 ## Change log

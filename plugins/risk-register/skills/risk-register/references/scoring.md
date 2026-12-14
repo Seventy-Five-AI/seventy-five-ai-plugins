@@ -1,7 +1,7 @@
 # Scoring: 5x5 likelihood x impact, and the SRA level column
 
 Every risk gets a likelihood (1-5) and an impact (1-5). The score is likelihood x impact
-(1-25). A second column maps the score to the Low / Moderate / High words used by the HHS
+(1-25). A second column maps the score to the Low / Moderate / High / Critical levels used by the HHS
 Security Risk Assessment (SRA) Tool, so a register can sit next to an SRA Tool report.
 
 **The scales, the band boundaries and the mapping below are ours (Seventy-Five AI), not HHS's
@@ -37,19 +37,20 @@ and raise the value if the operational or patient-safety column is worse.
 | --- | --- | --- |
 | 1-4 | Low | Accept and monitor, or fix when convenient. Review yearly. |
 | 5-12 | Moderate | Treat with a dated plan and an owner. Review at least every 6 months. |
-| 15-25 | High | Treat first; name an owner and a near date; tell leadership. Review at least quarterly. |
+| 15-16 | High | Treat first; name an owner and a near date; tell leadership. Review at least quarterly (90 days). |
+| 20-25 | Critical | Act now: interim containment within days, an executive owner, leadership told at once. Review at least monthly (30 days). |
 
 A 5x5 product can only be 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 20 or 25, so no score
-falls between 12 and 15. Why these boundaries: any risk rated 5 on one axis and 3 or more on
-the other is High; a risk rated 5 on one axis and 1 or 2 on the other is Moderate, so a
-catastrophic but rare event still gets a plan.
+falls between 12 and 15 or between 16 and 20. Why these boundaries: Critical is 4 or 5 on
+both axes; High is 5 x 3 or 4 x 4; a risk rated 5 on one axis and 1 or 2 on the other is
+Moderate, so a catastrophic but rare event still gets a plan.
 
 Grid for checking:
 
 | L \ I | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
-| **5** | 5 Mod | 10 Mod | 15 High | 20 High | 25 High |
-| **4** | 4 Low | 8 Mod | 12 Mod | 16 High | 20 High |
+| **5** | 5 Mod | 10 Mod | 15 High | 20 Crit | 25 Crit |
+| **4** | 4 Low | 8 Mod | 12 Mod | 16 High | 20 Crit |
 | **3** | 3 Low | 6 Mod | 9 Mod | 12 Mod | 15 High |
 | **2** | 2 Low | 4 Low | 6 Mod | 8 Mod | 10 Mod |
 | **1** | 1 Low | 2 Low | 3 Low | 4 Low | 5 Mod |
@@ -58,9 +59,9 @@ Grid for checking:
 
 - In SRA Tool v3.7 the user rates each threat's likelihood and impact as Low, Moderate or
   High, and the tool combines the two with its own rating key. Its Risk Report counts threats
-  in four levels: Low, Moderate, High and Critical. This register uses only the first three
-  words, by decision; it never emits Critical. Treat a High row scored 20 or 25 as the place
-  where the SRA Tool's Critical would most likely land, and say so if a user compares the two.
+  in four levels: Low, Moderate, High and Critical. This register uses the same four names
+  with its own score bands, so a row's level can differ from what the tool's key would give
+  for the same threat; say so if a user compares the two.
 - If a user also enters the risks into the SRA Tool, translate each 1-5 rating to the tool's
   three-point input: 1-2 = Low, 3 = Moderate, 4-5 = High. That translation is ours too.
 - The SRA Tool's "Risk Score" percentage is a different thing: the share of multiple-choice
@@ -78,10 +79,11 @@ Grid for checking:
 Treatment values: `mitigate` (add or strengthen controls), `transfer` (insurance, contract,
 a vendor that carries the control; the risk to ePHI still has to be managed), `avoid` (stop the
 activity), `accept` (named person signs, with a reason and an expiry). A High residual risk is
-never `accept`ed without a named executive and a review date within 90 days.
+never `accept`ed without a named executive and a review date within 90 days; a Critical one
+needs the same with a review within 30 days.
 
 ## Review dates
 
-Default next review from the residual level: High 90 days, Moderate 180 days, Low 365 days,
+Default next review from the residual level: Critical 30 days, High 90 days, Moderate 180 days, Low 365 days,
 and sooner after any of the changes in SKILL.md ("When to review again"). A row whose review
 date has passed is reported as overdue.
