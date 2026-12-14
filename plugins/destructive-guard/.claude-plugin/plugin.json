@@ -1,14 +1,14 @@
 {
   "name": "destructive-guard",
-  "version": "0.1.0",
-  "description": "Asks before Claude runs an irreversible shell command (SQL DROP/TRUNCATE, prisma migrate reset, RDS deletes without a final snapshot, cdk/terraform destroy, force-push to the default branch, git reset --hard over uncommitted work, rm -rf outside the workspace) and names the safer way",
+  "version": "0.2.0",
+  "description": "Stops Claude before it runs an irreversible shell command (SQL DROP/TRUNCATE, prisma migrate reset, RDS deletes without a final snapshot, cdk/terraform destroy, force-push to the default branch, git reset --hard over uncommitted work, rm -rf outside the workspace) and names the safer way",
   "author": { "name": "Seventy-Five AI" },
   "license": "MIT",
   "userConfig": {
     "disabledRules": {
       "type": "string",
       "title": "Rules to turn off",
-      "description": "Comma-separated rule ids that should no longer ask: sql-drop, prisma-reset, prisma-accept-data-loss, rds-skip-final-snapshot, cloudformation-delete-stack, s3-destroy, cdk-destroy, terraform-destroy, git-force-push, git-reset-hard, git-clean, rm-rf. Empty keeps every rule on.",
+      "description": "Comma-separated rule ids that should no longer block: sql-drop, prisma-reset, prisma-accept-data-loss, rds-skip-final-snapshot, cloudformation-delete-stack, s3-destroy, cdk-destroy, terraform-destroy, git-force-push, git-reset-hard, git-clean, rm-rf. Empty keeps every rule on.",
       "default": ""
     }
   }

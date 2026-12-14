@@ -19,7 +19,8 @@ export const RULES = [
 ] as const
 export type Rule = (typeof RULES)[number]
 
-export type Finding = { rule: Rule; what: string; alt: string }
+// `unsure`: the guard could not tell whether anything would be lost (git status failed).
+export type Finding = { rule: Rule; what: string; alt: string; unsure?: true }
 
 export type Ctx = {
   /** The session's working directory: the workspace. */
@@ -85,7 +86,7 @@ async function command(cmd: Cmd, before: Cmd[], shell: Shell, w: Walk, depth: nu
   }
   if (!ws[0]) return
   const args = ws.slice(1).map(x => x.text)
-  const add = (rule: Rule, what: string, alt: string) => w.found.push({ rule, what, alt })
+  const add = (rule: Rule, what: string, alt: string, unsure = false) => w.found.push(unsure ? { rule, what, alt, unsure } : { rule, what, alt })
 
   if (n === 'cd' || n === 'pushd' || n === 'chdir' || n === 'set-location' || n === 'sl') {
     const to = ws.slice(1).find(x => !x.text.startsWith('-'))
@@ -170,7 +171,7 @@ const shortHas = (a: string, letter: string) => /^-[a-zA-Z]+$/.test(a) && a.incl
 
 // ---------------------------------------------------------------- git
 
-async function git(args: string[], w: Walk, add: (rule: Rule, what: string, alt: string) => void) {
+async function git(args: string[], w: Walk, add: (rule: Rule, what: string, alt: string, unsure?: boolean) => void) {
   let dir = w.cwd
   let i = 0
   for (; i < args.length && args[i]?.startsWith('-'); i++) {
@@ -227,6 +228,7 @@ async function git(args: string[], w: Walk, add: (rule: Rule, what: string, alt:
         'git-reset-hard',
         st.code !== 0 ? 'runs git reset --hard, and the guard could not check for uncommitted changes' : `discards uncommitted changes in ${n} tracked file${n === 1 ? '' : 's'} (git reset --hard)`,
         'save them first with git stash push (git stash pop brings them back) or commit them to a work-in-progress branch',
+        st.code !== 0,
       )
   } else if (sub === 'clean' && rest.some(a => a === '--force' || shortHas(a, 'f')) && !rest.some(a => a === '--dry-run' || shortHas(a, 'n'))) {
     const paths: string[] = []
@@ -242,6 +244,7 @@ async function git(args: string[], w: Walk, add: (rule: Rule, what: string, alt:
         'git-clean',
         st.code !== 0 ? 'runs git clean, and the guard could not check for untracked files' : `deletes ${n} untracked file${n === 1 ? '' : 's'} that git has no copy of (git clean)`,
         'list them first with git clean -n and the same flags, or keep them with git stash push --include-untracked',
+        st.code !== 0,
       )
   }
 }
