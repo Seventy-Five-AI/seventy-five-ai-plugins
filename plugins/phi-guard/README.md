@@ -23,7 +23,7 @@ Only you can run `allow` and `off`, by typing them at the prompt; Claude and oth
 
 ## Limits
 
-It is a safety net, not a compliance control. It matches labelled and well-formed identifiers, so free-text clinical notes without them pass. It checks what a tool call sends, not the content of files a `git push` uploads, and it does not check local tools such as Write or Edit.
+It is a safety net, not a compliance control. It matches labelled and well-formed identifiers, so free-text clinical notes without them pass. It checks what a tool call sends. For a shell command that uploads a local file it also reads that file and applies the same checks: `curl` with `-d`, `--data`, `--data-binary`, `--data-ascii`, `--data-urlencode` or `--json` given `@file`, `-F name=@file` or `name=<file`, and `-T` / `--upload-file`; `wget --post-file` / `--body-file`; and PowerShell `Invoke-WebRequest` / `Invoke-RestMethod -InFile`. It reads only the first 256 KB of each file, at most 8 files per command, skips binary files (a NUL byte), and resolves relative paths against the session's folder, not a folder the command `cd`s into first. It does not read files that `scp`, `rsync`, `aws s3 cp`, `gh release upload` or a `git push` send, files piped in on stdin (`-d @-`), or paths built from shell variables, and it does not check local tools such as Write or Edit.
 
 ## Install
 

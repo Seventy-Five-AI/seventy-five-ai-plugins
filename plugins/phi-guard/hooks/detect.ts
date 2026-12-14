@@ -51,6 +51,40 @@ export function isOutbound(e: { tool: string } & Record<string, unknown>): boole
   return false
 }
 
+// Shell words with their quotes removed. shortcut: no escapes or nested quoting; enough to find upload flags.
+const words = (cmd: string) => [...cmd.matchAll(/"([^"]*)"|'([^']*)'|([^\s"'|;&]+)/g)].map(m => m[1] ?? m[2] ?? m[3]!)
+
+const CURL_DATA = /^(?:-d|--data|--data-binary|--data-ascii|--data-urlencode|--json)$/
+const CURL_FORM = /^(?:-F|--form)$/
+const CURL_UPLOAD = /^(?:-T|--upload-file)$/
+const POST_FILE = /^(?:--post-file|--body-file|-InFile)$/i
+
+// Local files an outbound command uploads: curl -d/--data*/--json @file, -F name=@file or name=<file,
+// -T file; wget --post-file / --body-file; Invoke-WebRequest / Invoke-RestMethod -InFile. Not scp, rsync, git push.
+export function uploadedFiles(cmd: string): string[] {
+  if (!/\b(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b/i.test(cmd)) return []
+  const w = words(cmd)
+  const files: string[] = []
+  const add = (p: string | undefined) => {
+    if (p && p !== '-' && p !== '.') files.push(p)
+  }
+  for (let i = 0; i < w.length; i++) {
+    let flag = w[i]!
+    let value: string | undefined
+    const eq = /^(--[\w-]+)=(.*)$/.exec(flag)
+    const glued = /^(-[dFT])(.+)$/.exec(flag)
+    if (eq) [flag, value] = [eq[1]!, eq[2]]
+    else if (glued) [flag, value] = [glued[1]!, glued[2]]
+    else value = w[i + 1]
+    if (CURL_DATA.test(flag)) add(/^(?:[^=@]*=)?@(.+)$/.exec(value ?? '')?.[1] ?? (/^[^=@]+@(.+)$/.exec(value ?? '')?.[1]))
+    else if (CURL_FORM.test(flag)) add(/^[^=]+=[@<]([^;]+)/.exec(value ?? '')?.[1])
+    else if (CURL_UPLOAD.test(flag) || POST_FILE.test(flag)) add(value)
+    else continue
+    if (!eq && !glued) i++
+  }
+  return [...new Set(files)]
+}
+
 export function argsText(e: Record<string, unknown>): string {
   return textOf(Object.fromEntries(Object.entries(e).filter(([k]) => !RESERVED.has(k))))
 }
