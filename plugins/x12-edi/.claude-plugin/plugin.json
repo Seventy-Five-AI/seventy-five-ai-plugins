@@ -1,6 +1,6 @@
 {
   "name": "x12-edi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "X12 EDI tools for Claude: parse 005010 healthcare transactions (270/271, 276/277, 278, 835, 837P, 837I) into envelopes and loops, explain a transaction in plain English, and check envelope integrity (control numbers, segment and group counts). Runs locally, no dependencies",
   "author": {
     "name": "Seventy-Five AI"
