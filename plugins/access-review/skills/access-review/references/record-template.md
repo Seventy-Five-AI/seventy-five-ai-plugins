@@ -26,7 +26,10 @@
 | System | Accounts | Admins | Without MFA | Outside / guest | Unmatched |
 |--------|----------|--------|-------------|-----------------|-----------|
 
-Pending invitations are not accounts: count them separately.
+Pending invitations are not accounts: count them separately. AWS root counts as an account
+(not as an admin); IAM roles appear only in the admins table. For root, roles, service and
+break-glass accounts, the Person column holds the owner from the known-accounts list, or
+`n/a (root)` / `unknown`.
 
 ### All accounts
 
@@ -70,7 +73,8 @@ Pending invitations are not accounts: count them separately.
 
 ## removal-list.csv
 
-One row per proposed action. The last four columns are left blank for the approver.
+One row per proposed action, Critical to Low; Info findings stay in the record, not here.
+The last four columns are left blank for the approver.
 
 ```
 id,system,account,person,proposed_action,reason,severity,evidence,decision,approver,date_actioned,notes
@@ -82,7 +86,8 @@ collaborator`, `disable account`, `suspend user`, `remove admin role`, `downgrad
 `deactivate access key`, `delete root access key`, `require MFA`, `confirm owner and purpose`,
 `set sponsor and end date`, `cancel invitation`, `enable org-wide MFA requirement`,
 `open incident review` (activity after an end date), `attach justification` (root or
-break-glass use). No commands in this file: the approver acts
+break-glass use), `review role trust policy` (an admin role whose assumers are not known).
+For GitHub owners use `downgrade to member`; `remove admin role` is for the other systems. No commands in this file: the approver acts
 through their own change process.
 
 `decision` values for the approver: `approved`, `rejected (keep: reason)`, `deferred (date)`.

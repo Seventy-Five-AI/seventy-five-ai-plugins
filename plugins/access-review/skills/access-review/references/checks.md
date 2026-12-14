@@ -2,8 +2,9 @@
 
 Severity: **Critical** (act this week), **High** (act within the review cycle), **Medium**
 (fix or justify), **Low** (tidy up), **Info** (record only). Raise one level when the account
-holds admin or owner rights, unless the check already names an admin severity or is itself
-about admin rights (section 4); never raise more than one level. Every finding cites the raw
+holds admin or owner rights, unless the check already names an admin severity, is itself
+about admin rights (section 4), or is about break-glass accounts or AWS root (sections 5 and
+7 set their own severities); never raise more than one level. Every finding cites the raw
 file and field. "Older than N days" means strictly more than N days before the review date.
 
 ## 1. Departed staff with live access (High; Critical if admin)
@@ -14,6 +15,8 @@ password or key, Identity Center user with an assignment, Google user not suspen
 user with `accountEnabled: true`).
 
 - Leave of absence is not departure: record as Info and check the user's policy.
+- When the system gives no activity data (`unknown`), say in the finding's reason that
+  "activity after end date" could not be checked.
 - Activity after the end date is a separate, more serious finding: report it as **Critical**
   and recommend the user's incident process, not just removal.
 - A suspended Google user or disabled Entra user is no longer a live login, but list it as
@@ -28,6 +31,8 @@ user with `accountEnabled: true`).
   `createdDateTime` is old).
 - Active access key not used for 90 days, or never used: propose deactivating the key, not the
   user.
+- Action for a stale or never-used account: `disable account` / `suspend user` for people and
+  guests; `confirm owner and purpose` for service accounts.
 - Break-glass accounts on the known-accounts list are exempt: no use is the expected state.
 - `unknown` activity is never stale. List those accounts once under "activity not available"
   with the reason.
@@ -67,9 +72,11 @@ Spot them by an empty roster match plus a generic name (`admin`, `ops`, `shared`
   below.
 - Not on the list: Medium "confirm owner and purpose" (High if admin).
 - A human login shared by several people: High; propose individual accounts.
-- Break-glass: should exist, have strong MFA, a named owner, and almost no use. Missing MFA:
+- Break-glass: should exist, have strong MFA (record the method as a gap where the system
+  does not show it), a named owner, and almost no use. Missing MFA:
   Critical. Any sign-in in the period: Medium "attach the ticket that justified it".
-- Service accounts with console passwords or old keys: Medium.
+- Service accounts with console passwords: Medium. Unused or old keys fall under section 2,
+  not here.
 
 ## 6. Outside collaborators and guests (Medium without sponsor or end date)
 
@@ -79,6 +86,8 @@ Entra `userType: Guest`, Google external users with admin roles.
 - Each needs a sponsor and an end date. Missing either: Medium.
 - Admin or maintain rights on a repo: raise to High.
 - Matched to a roster leaver (contractor ended): treat as departed staff.
+- A roster contractor who is a full member or user (not a collaborator or guest) with no end
+  date: Medium "set sponsor and end date".
 
 ## 7. AWS root (per account)
 

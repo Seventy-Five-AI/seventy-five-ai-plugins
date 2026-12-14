@@ -46,7 +46,8 @@ Ask in one message, accept "use defaults":
 - **Known non-human and emergency accounts**: service accounts, bots, break-glass accounts,
   each with a named owner. Anything not on this list that looks shared gets flagged.
 - **Approved admin list** per system, if one exists.
-- **Review period**: since the last review, or the 90 days before the review date.
+- **Review period**: since the last review, or the 90 days ending on the review date (both
+  ends included).
 - **Thresholds** (defaults, a finding only when strictly more than the number): stale after 90 days without activity; never-used accounts older
   than 30 days; unused access keys after 90 days; pending invitations older than 14 days.
 
@@ -93,8 +94,11 @@ Use the rules and severities in **`references/checks.md`**:
 - unmatched accounts with no owner.
 
 Each finding cites the raw file and field it came from, so a reviewer can check it. When one
-account trips several checks, keep one finding per distinct action (for example disable the
-account, and separately open an incident) and fold the rest into its reason.
+account trips several checks: if one action makes the others unnecessary (remove, disable or
+suspend the account), keep that one and fold the rest into its reason; otherwise keep one
+finding per distinct action (for example confirm owner, and separately require MFA). Activity
+after an end date always gets its own `open incident review` row. A merged finding takes the
+highest severity among the findings it covers.
 
 ### 5. Write the outputs
 
