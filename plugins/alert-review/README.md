@@ -42,14 +42,15 @@ clean and anything it could not see (for example routing kept in a vendor UI).
 
 ## Use
 
-Example prompts:
+Ask for it in your own words, for example:
 
 - "Review the alert rules in `monitoring/` for noise and gaps."
-- "Run alert-review on PR 48 before I merge the new Datadog monitors."
+- "Run alert-review on my branch before I merge the new Datadog monitors."
 - "On-call got 40 pages last night. Which of our Prometheus alerts are the worst offenders?"
 - "Which of our critical paths have no alert at all?"
 
 Claude can also call it on its own after adding or changing alert rules, before opening a PR.
+Findings give paths relative to the repository root.
 
 ## Config
 
