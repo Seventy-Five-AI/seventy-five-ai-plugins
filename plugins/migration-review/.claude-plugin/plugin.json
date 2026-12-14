@@ -1,6 +1,6 @@
 {
   "name": "migration-review",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A read-only review agent for database migrations (Prisma, Rails, Django, Laravel, Alembic, Flyway, Liquibase, Knex, raw SQL) on Postgres and MySQL: lock level of each DDL, CREATE INDEX without CONCURRENTLY, NOT NULL, defaults and foreign keys without NOT VALID + VALIDATE, drops and renames without expand/contract, backfills in one transaction, missing rollback and missing lock_timeout. Ranked findings with file:line and a safer rewrite",
   "author": { "name": "Seventy-Five AI" },
   "license": "MIT"

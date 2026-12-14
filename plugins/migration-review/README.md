@@ -30,13 +30,14 @@ long. The report also lists what came back clean and what it assumed (engine ver
 
 ## Use
 
-Example prompts:
+Ask for it in your own words, for example:
 
 - "Is the migration in this branch safe to deploy?"
-- "Run migration-review on PR 48."
+- "Run migration-review on my branch."
 - "Review `db/migrate/20261201_add_status_to_orders.rb` for locking problems; orders has 200M rows."
 
 Claude can also call it on its own after writing a migration and before opening a PR.
+Findings give paths relative to the repository root.
 
 ## Config
 
