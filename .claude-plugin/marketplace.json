@@ -100,7 +100,7 @@
     {
       "name": "destructive-guard",
       "source": "./plugins/destructive-guard",
-      "description": "Asks before Claude runs an irreversible shell command (DB drops and resets, RDS deletes without a final snapshot, cdk/terraform destroy, force-push to the default branch, git reset --hard over uncommitted work, rm -rf outside the workspace) and names the safer way"
+      "description": "Refuses an irreversible shell command (DB drops and resets, RDS deletes without a final snapshot, cdk/terraform destroy, force-push to the default branch, git reset --hard over uncommitted work, rm -rf outside the workspace) , names the safer way, and asks only when it cannot tell what would be lost"
     },
     {
       "name": "adr-keeper",
