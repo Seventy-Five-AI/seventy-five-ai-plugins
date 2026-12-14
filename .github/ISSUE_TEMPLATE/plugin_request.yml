@@ -1,0 +1,50 @@
+name: Plugin or feature request
+description: Suggest a new plugin, or a new feature or rule for an existing one.
+title: "request: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Please search the [open issues](https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/issues) first in case someone has asked already. **Don't paste real patient data, credentials or customer data**; describe with synthetic examples.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you asking for?
+      options:
+        - A new plugin
+        - A feature or setting for an existing plugin
+        - A new rule for a guard (phi-guard, secret-safe, destructive-guard)
+        - Better docs or examples
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Existing plugin (if any)
+      placeholder: destructive-guard
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today? Who would use this?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like
+      description: How it should work. For a new plugin, say whether you picture a mod, skill, agent or MCP server, if you know.
+    validations:
+      required: true
+  - type: textarea
+    id: standards
+    attributes:
+      label: Standards or sources
+      description: Specs, regulations or docs it should follow (for example a FHIR implementation guide or a CMS rule), with links. Note anything that needs a licence.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Helping out
+      options:
+        - label: I'd like to build this myself (see CONTRIBUTING.md).

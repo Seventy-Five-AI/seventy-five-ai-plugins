@@ -1,0 +1,47 @@
+name: CI
+
+# Runs on pull requests and on pushes to main only, to keep Actions minutes down.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-test:
+    name: Validate and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+
+      - name: Validate the marketplace and every plugin
+        run: claude plugin validate .
+
+      - name: Node tests (MCP servers and scripts)
+        run: |
+          # The cds-hooks token-check example is the one test that uses a package (jose).
+          npm install --no-save --no-package-lock jose
+          node --test $(find plugins -name '*.test.mjs' -not -path '*/node_modules/*' | sort)
+
+      - name: Mod tests
+        run: |
+          set -e
+          for dir in $(find plugins -path '*/hooks/*.test.ts*' -not -path '*/node_modules/*' | cut -d/ -f1-2 | sort -u); do
+            echo "::group::$dir"
+            claude plugin test "$dir"
+            echo "::endgroup::"
+          done

@@ -1,9 +1,54 @@
-# Seventy-Five AI plugins for Claude Code
+<div align="center">
 
-Free, open-source add-ons for Claude Code from Seventy-Five AI. Some guard your data, some help with healthcare work, and some smooth out everyday software work.
+<a href="https://seventyfiveai.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/brand/logo.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/brand/logo-light.svg">
+    <img alt="Seventy-Five AI" src="media/brand/logo-light.svg" width="440">
+  </picture>
+</a>
+
+<h1>Seventy-Five AI plugins for Claude Code</h1>
+
+<p><strong>Guardrails, healthcare tooling and workflow helpers for Claude Code. Free and open source.</strong></p>
+
+<p>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <a href="#plugins"><img alt="40 plugins" src="https://img.shields.io/badge/plugins-40-8f45d6.svg"></a>
+  <a href="https://code.claude.com/docs/en/discover-plugins"><img alt="Claude Code plugin marketplace" src="https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757.svg"></a>
+  <a href="https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Seventy-Five-AI/seventy-five-ai-plugins?style=flat"></a>
+  <a href="https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Seventy-Five-AI/seventy-five-ai-plugins?style=flat"></a>
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
+</p>
+
+<p>
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#plugins">Plugins</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://seventyfiveai.com">seventyfiveai.com</a>
+</p>
+
+</div>
+
+Free, open-source add-ons for [Claude Code](https://code.claude.com/docs) from [Seventy-Five AI](https://seventyfiveai.com). Some guard your data, some help with healthcare work, and some smooth out everyday software work.
+
+<p align="center">
+  <img src="media/open-choices-decisions-open.png" width="860" alt="Claude Code with the open-choices Decisions pane beside the chat: four open decisions about an API cache, the first showing three numbered options with one marked recommended, and a key legend at the bottom">
+  <br>
+  <sub><a href="plugins/open-choices">open-choices</a> keeps the questions Claude leaves open in a pane beside the chat until you answer them.</sub>
+</p>
+
+```
+/plugin marketplace add Seventy-Five-AI/seventy-five-ai-plugins
+/plugin install phi-guard@seventy-five-ai
+```
 
 ## Contents
 
+- [Featured plugins](#featured-plugins)
 - [Getting started](#getting-started)
 - [What the types mean](#what-the-types-mean)
 - [Plugins](#plugins)
@@ -15,8 +60,37 @@ Free, open-source add-ons for Claude Code from Seventy-Five AI. Some guard your 
   - [Development workflow](#development-workflow)
   - [Interface and productivity](#interface-and-productivity)
 - [Use with other AI tools](#use-with-other-ai-tools)
+- [FAQ](#faq)
+- [Support, security and community](#support-security-and-community)
+- [About Seventy-Five AI](#about-seventy-five-ai)
 - [Contributing](#contributing)
 - [License](#license)
+
+## Featured plugins
+
+A good place to start. Each name links to the plugin's full README.
+
+| Plugin | Type | What it does | Install |
+| --- | --- | --- | --- |
+| [phi-guard](plugins/phi-guard) | Mod | Stops Claude from sending patient details (SSNs, Medicare IDs, record numbers, birth dates, patient names) off your machine in issues, pull requests, messages or web requests. | `/plugin install phi-guard@seventy-five-ai` |
+| [destructive-guard](plugins/destructive-guard) | Mod | Refuses shell commands that cannot be undone, such as dropping a database, `terraform destroy` or a force-push to `main`, and names the safer way. | `/plugin install destructive-guard@seventy-five-ai` |
+| [secret-safe](plugins/secret-safe) | Mod | Stops commands that would print a password, token or key into the chat, and shows Claude how to use the secret without printing it. | `/plugin install secret-safe@seventy-five-ai` |
+| [open-choices](plugins/open-choices) | Mod | Keeps the questions Claude leaves open in a Decisions pane beside the chat. Pick an option with one key or answer in your own words. | `/plugin install open-choices@seventy-five-ai` |
+| [fhir-toolkit](plugins/fhir-toolkit) | MCP server + Skill | Validates FHIR R4 resources, converts HL7 v2 messages (ADT, ORU) to FHIR, makes obviously fake test patients and searches a FHIR server. | `/plugin install fhir-toolkit@seventy-five-ai` |
+| [smart-on-fhir](plugins/smart-on-fhir) | Skill + Agent | Helps build SMART App Launch 2.2 and Backend Services sign-in, and reviews auth changes for over-broad scopes, missing PKCE and unsafe token storage. | `/plugin install smart-on-fhir@seventy-five-ai` |
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="media/phi-guard-blocked-curl.png" alt="Claude Code transcript: a curl POST of a synthetic visit note is not run, with the reason that phi-guard blocked it because its arguments look like they hold a medical record number, date of birth, patient name and diagnosis code; Claude explains that only the user can override the hook">
+      <br><sub><strong>phi-guard</strong> stops a request that would post a (synthetic) visit note to a web endpoint.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="media/secret-safe-blocked-cat-env.png" alt="Claude Code transcript: cat .env is not run, with the reason that secret-safe blocked it because it would print the file into the conversation; Claude lists safe alternatives such as listing variable names without values">
+      <br><sub><strong>secret-safe</strong> stops <code>cat .env</code> and offers safe ways to get what you need.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Getting started
 
@@ -213,7 +287,7 @@ Missing evidence
 | Plugin | What it does for you | Who it's for | Type | Works with |
 | --- | --- | --- | --- | --- |
 | [secret-safe](plugins/secret-safe) | Stops Claude from running shell commands that would print a password, token or key into the chat (for example `cat .env` or `echo $GITHUB_TOKEN`), and shows it how to use the secret without printing it. | Anyone who lets Claude run commands | Mod | Claude Code only |
-| [destructive-guard](plugins/destructive-guard) | Asks you first before Claude runs a command that cannot be undone, such as dropping a database, `prisma migrate reset`, deleting an RDS database without a final snapshot, `cdk destroy` or `terraform destroy`, force-pushing to the main branch, `git reset --hard` over unsaved work or `rm -rf` outside the project. It names the safer way. Single rules can be turned off. | Anyone who lets Claude run commands | Mod | Claude Code only |
+| [destructive-guard](plugins/destructive-guard) | Refuses to let Claude run a command that cannot be undone, such as dropping a database, `prisma migrate reset`, deleting an RDS database without a final snapshot, `cdk destroy` or `terraform destroy`, force-pushing to the main branch, `git reset --hard` over unsaved work or `rm -rf` outside the project. It names the safer way; you can still run the command yourself. Single rules can be turned off. | Anyone who lets Claude run commands | Mod | Claude Code only |
 
 See also [phi-guard](plugins/phi-guard) under Healthcare: it blocks patient data from leaving your machine.
 
@@ -290,7 +364,7 @@ Needs: price-transparency needs [Node.js](https://nodejs.org/) 18 or later.
 | [work-loop](plugins/work-loop) | Background work queue: state file, brief and session cron that reconciles, resumes stalled builders, keeps K active and asks you for decisions; a band shows progress | Developers running long batches of work with Claude | Mod + Skill | Claude Code only |
 | [quiet-merge](plugins/quiet-merge) | Opt-in per repo: arms GitHub auto-merge on your PRs once they are quiet, threads resolved, required checks passing and no hold label; never merges directly unless you turn on mergeWhenReady | Developers who want quiet pull requests to merge on their own | Mod | Claude Code only |
 
-Needs: issue-linked-pr, worktree-subagents and adr-keeper (to link the record from the pull request and issue) use the [GitHub CLI](https://cli.github.com/) (`gh`). worktree-subagents' session-end step needs Node.js. ci-quota-aware needs Docker only for CI jobs that start services such as a database.
+Needs: issue-linked-pr, worktree-subagents, quiet-merge and adr-keeper (to link the record from the pull request and issue) use the [GitHub CLI](https://cli.github.com/) (`gh`). worktree-subagents' session-end step needs Node.js. ci-quota-aware needs Docker only for CI jobs that start services such as a database.
 
 #### What you see
 
@@ -542,21 +616,92 @@ Sources: [Codex skills](https://developers.openai.com/codex/skills), [VS Code Ag
 
 [`plugins/hipaa-change-review/agents/hipaa-change-review.md`](plugins/hipaa-change-review/agents/hipaa-change-review.md) is plain Markdown. In another AI tool, paste the text below its `---` header into the chat along with your change, or save it as a reusable prompt. Outside Claude Code nothing enforces its read-only tool list, so check what the tool is allowed to do.
 
+## FAQ
+
+<details>
+<summary><strong>Do these plugins cost anything?</strong></summary>
+
+No. Everything here is free and open source under the [MIT license](LICENSE).
+
+</details>
+
+<details>
+<summary><strong>Do I need real patient data to use the healthcare plugins?</strong></summary>
+
+No, and please don't use it with them. None of the plugins needs real patient data; every example in this repository is synthetic. fhir-toolkit refuses to send records to a public test server unless they are tagged as test data.
+
+</details>
+
+<details>
+<summary><strong>Is this legal, clinical or compliance advice?</strong></summary>
+
+No. The compliance plugins (hipaa-change-review, onc-cert-tracker, soc2-evidence, risk-register and others) are working aids that help you find gaps and gather evidence. They do not certify anything and they do not replace your privacy officer, auditor or counsel.
+
+</details>
+
+<details>
+<summary><strong>Where does my data go?</strong></summary>
+
+Mods run inside Claude Code on your machine. The MCP servers run on your machine too, and three of them use the network: fhir-toolkit talks to the FHIR server you set (the public HAPI test server by default), terminology to the US National Library of Medicine's public APIs, and domain-health to the domain you name. The others (ccda-toolkit, x12-edi, price-transparency) work only on the files you give them. Some mods and skills run the GitHub CLI or your cloud CLI as you; the "Needs" notes under each table say which.
+
+</details>
+
+<details>
+<summary><strong>Can I use these outside Claude Code?</strong></summary>
+
+Partly. Mods are Claude Code only. MCP servers and skills work in other tools that support them. See [Use with other AI tools](#use-with-other-ai-tools).
+
+</details>
+
+<details>
+<summary><strong>A mod stopped something it should not have. What do I do?</strong></summary>
+
+Each guard's message says what you can do when you are sure: phi-guard and secret-safe have an allow command (`/phi-guard allow`, `/secret-safe allow`), and destructive-guard lets you run the command yourself or turn a single rule off. If it keeps happening, [open a bug report](https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/issues/new?template=bug_report.yml) with a synthetic example, so we can fix the rule.
+
+</details>
+
+<details>
+<summary><strong>Is this an Anthropic project?</strong></summary>
+
+No. Seventy-Five AI builds and maintains these plugins. Claude and Claude Code are made by Anthropic.
+
+</details>
+
+## Support, security and community
+
+| You want to | Go here |
+| --- | --- |
+| Ask a question or get help | [SUPPORT.md](SUPPORT.md) |
+| Report a bug | [Bug report](https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/issues/new?template=bug_report.yml) |
+| Suggest a plugin or a feature | [Plugin request](https://github.com/Seventy-Five-AI/seventy-five-ai-plugins/issues/new?template=plugin_request.yml) |
+| Report a security problem (privately) | [SECURITY.md](SECURITY.md). Please don't open a public issue. |
+| Contribute a fix or a plugin | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| See what changed | [CHANGELOG.md](CHANGELOG.md) |
+
+Everyone taking part is expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## About Seventy-Five AI
+
+<img align="right" src="media/brand/mark.svg" width="96" alt="The Seventy-Five AI mark: the numerals 75 drawn as a network of nodes and pathways">
+
+[Seventy-Five AI](https://seventyfiveai.com) builds resilient, observable software for healthcare, finance and large-scale operations. We connect EHRs, CRMs and contact-center systems, automate the manual steps between them, and log every action so your team can see what ran, when and why.
+
+The company is USMC veteran-owned. Its name takes quiet inspiration from 1775, the founding year of the Marine Corps, and so does its first operating principle: we don't ship software that fails quietly. These plugins come from the same habit. They stop risky actions before they happen, say why, and leave a person in charge.
+
+Most of the products in the Seventy-Five suite are in private preview, with access by request. Learn more at [seventyfiveai.com](https://seventyfiveai.com).
+
 ## Contributing
 
-To add a plugin:
+Contributions are welcome: bug fixes, better docs, and new plugins. [CONTRIBUTING.md](CONTRIBUTING.md) covers the plugin layout, validation, tests, commit style and the house rules. The short version:
 
-1. Put it in its own folder, `plugins/<name>/`, with `.claude-plugin/plugin.json` whose `name` matches the folder.
-2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
-3. Add it to the right table in this README, with its type and what it works with.
-4. Run `claude plugin validate plugins/<name>` (and `claude plugin test plugins/<name>` for a mod with tests).
-
-A plugin can hold any of `skills/`, `agents/`, `commands/`, `hooks/` (including mod modules) and an `.mcp.json` for MCP servers.
-
-**Screenshots:** put images in `media/`, named `<plugin>-<what>.png` (for example `status-band-band.png`). Link them with a relative path (`media/...` from this README, `../../media/...` from a plugin's README), with alt text and a one-line caption. Use synthetic data only.
+1. Put the plugin in its own folder, `plugins/<name>/`, with `.claude-plugin/plugin.json` whose `name` matches the folder.
+2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`, and add it to the right table in this README.
+3. Run `claude plugin validate .` (and `claude plugin test plugins/<name>` for a mod with tests).
 
 Never put real patient data, credentials or tokens in an issue, a pull request, a screenshot or a test fixture.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<p align="center"><sub>Made by <a href="https://seventyfiveai.com">Seventy-Five AI</a>.</sub></p>

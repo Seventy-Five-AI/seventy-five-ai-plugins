@@ -1,0 +1,9 @@
+# Code owners for this repository. GitHub requests a review from the owners of
+# the files a pull request changes. See:
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# TODO: the Seventy-Five-AI organization has no team yet, and an organization
+# name on its own is not a valid owner. Create a maintainers team, then
+# uncomment the line below (an owner must be @org/team or a person's handle).
+#
+# * @Seventy-Five-AI/maintainers

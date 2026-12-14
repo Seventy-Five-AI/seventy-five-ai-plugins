@@ -1,0 +1,10 @@
+# The plugins have no package dependencies (MCP servers use Node.js built-ins
+# only), so the only thing to keep current is the actions the CI workflow uses.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
