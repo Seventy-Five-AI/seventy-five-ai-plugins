@@ -116,6 +116,96 @@
       "name": "x12-edi",
       "source": "./plugins/x12-edi",
       "description": "Parses X12 005010 healthcare EDI (270/271, 276/277, 278, 835, 837P/I) into envelopes and loops, explains a transaction in plain English, and checks control numbers and segment counts. Runs locally, no dependencies"
+    },
+    {
+      "name": "slo-keeper",
+      "source": "./plugins/slo-keeper",
+      "description": "Define SLIs and SLOs from real traffic, compute error budgets, and write multiwindow burn-rate alerts for Prometheus, CloudWatch, Datadog or Grafana, with promtool-tested examples, an error-budget policy and a monthly SLO report"
+    },
+    {
+      "name": "alert-review",
+      "source": "./plugins/alert-review",
+      "description": "Read-only review agent for alert rules and routing (Prometheus/Alertmanager, CloudWatch, Datadog, Grafana, PagerDuty/Opsgenie): finds noisy and missing alerts, ranked with file:line and a fix"
+    },
+    {
+      "name": "oncall-handoff",
+      "source": "./plugins/oncall-handoff",
+      "description": "Write the on-call shift handoff for a time window: what to do first, open incidents, alerts fired (from exports), deploys and rollbacks, PRs merged (gh), config changes, watch items and promises made. UTC times, links not pasted logs, PHI and secret gate"
+    },
+    {
+      "name": "iac-review",
+      "source": "./plugins/iac-review",
+      "description": "Read-only review agent for Terraform, CDK, CloudFormation, Pulumi and Kubernetes changes and plan/cdk diff output: public storage, open ingress, missing encryption, wildcard IAM, no deletion protection or backups, stateful replacement, single-AZ data stores, privileged pods; ranked findings with file:line and a fix"
+    },
+    {
+      "name": "migration-review",
+      "source": "./plugins/migration-review",
+      "description": "Read-only review agent for database migrations (Prisma, Rails, Django, Laravel, Alembic, Flyway, Liquibase, Knex, raw SQL) on Postgres and MySQL: lock level per statement, non-concurrent index builds, constraints without NOT VALID, rewrites, unsafe drops and renames, big backfills, missing rollback and timeouts, with file:line and a safer rewrite"
+    },
+    {
+      "name": "cloud-cost-review",
+      "source": "./plugins/cloud-cost-review",
+      "description": "Read-only cloud bill review: what moved and why, idle and oversized resources, tag and commitment coverage, and a savings list with estimate and risk per item, from Cost Explorer, CUR 2.0/FOCUS, GCP, Azure or infracost data"
+    },
+    {
+      "name": "restore-drill",
+      "source": "./plugins/restore-drill",
+      "description": "Plan, run and record a backup restore test: RDS/Aurora snapshot or point-in-time, pg_dump, mysqldump or EBS snapshot restored to an isolated target, row counts and checksums verified, RTO and RPO measured, torn down, and an evidence record for HIPAA 164.308(a)(7) and SOC 2 A1.3. Asks before every create and delete"
+    },
+    {
+      "name": "domain-health",
+      "source": "./plugins/domain-health",
+      "description": "Read-only domain checks: DNS and dangling CNAMEs, CAA, SPF lookup limit, DKIM, DMARC, TLS chain and expiry, HTTP security headers. Zero-dependency MCP server plus a skill"
+    },
+    {
+      "name": "access-review",
+      "source": "./plugins/access-review",
+      "description": "Periodic user access review for GitHub, AWS IAM and Identity Center, Google Workspace and Entra ID through your own read-only CLIs: flags departed staff, stale accounts, missing MFA, admin sprawl, shared and break-glass accounts and outside collaborators, and writes the review record and a removal list for a human to approve. Never removes access"
+    },
+    {
+      "name": "soc2-evidence",
+      "source": "./plugins/soc2-evidence",
+      "description": "Map code, infrastructure and policies to the SOC 2 Trust Services Criteria (Security plus chosen categories), keep an evidence checklist with owner, source, date and gap, and rank the gaps. Working aid, not an audit"
+    },
+    {
+      "name": "risk-register",
+      "source": "./plugins/risk-register",
+      "description": "Build and keep a risk register in Markdown or CSV: a HIPAA security risk analysis (164.308(a)(1)(ii)(A)) or an operational register, with 5x5 likelihood x impact, residual risk, treatment, owners, review dates and SRA Tool level mapping (Low, Moderate, High, Critical). Finds an existing register first"
+    },
+    {
+      "name": "security-questionnaire",
+      "source": "./plugins/security-questionnaire",
+      "description": "Drafts answers to customer security questionnaires (SIG, CAIQ, custom xlsx/csv/docx) from your own policies, code and IaC: each answer cites file and line, unknowns and policy-vs-code conflicts go to a human, no control claimed without evidence, plus a reusable answer library"
+    },
+    {
+      "name": "sop-builder",
+      "source": "./plugins/sop-builder",
+      "description": "Write standard operating procedures in your team's own format (roles with a RACI table, numbered steps with decision points, exceptions, records, controls, owner, approval, review date) and keep an SOP index that flags overdue reviews. No PHI in examples"
+    },
+    {
+      "name": "price-transparency",
+      "source": "./plugins/price-transparency",
+      "description": "Validate US price transparency files locally: hospital standard charge files against the CMS template v3.0.0 (JSON, CSV tall and wide) and health plan Transparency in Coverage files: required fields, enumerations, attestation, declared version, CMS conditional rules and summary counts. Streams large files"
+    },
+    {
+      "name": "release-notes",
+      "source": "./plugins/release-notes",
+      "description": "Release notes and changelogs from merged PRs and commits since the last tag: breaking changes and migration steps first, security fixes called out, customer and internal versions, Keep a Changelog, semver suggestion and a draft GitHub release"
+    },
+    {
+      "name": "dependency-sweep",
+      "source": "./plugins/dependency-sweep",
+      "description": "Batch dependency upgrades across a monorepo: patch and minor grouped, each major alone, release notes read, official codemods run, verified locally, one evidenced PR per group; takes over when Dependabot will not rebase"
+    },
+    {
+      "name": "work-loop",
+      "source": "./plugins/work-loop",
+      "description": "Run a queue of work in the background: a skill sets up a state file, a brief and a session cron that keeps at most K builder subagents going, resumes stalled ones and brings decisions to you; a band shows the loop's progress"
+    },
+    {
+      "name": "quiet-merge",
+      "source": "./plugins/quiet-merge",
+      "description": "Opt-in per repository: arms GitHub auto-merge on your quiet PRs (no hold label, resolved threads, passing required checks). Never merges directly unless you turn on mergeWhenReady; branch protection still applies"
     }
   ]
 }

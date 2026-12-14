@@ -9,6 +9,9 @@ Free, open-source add-ons for Claude Code from Seventy-Five AI. Some guard your 
 - [Plugins](#plugins)
   - [Healthcare and compliance](#healthcare-and-compliance)
   - [Security](#security)
+  - [Operations and reliability](#operations-and-reliability)
+  - [Security and compliance operations](#security-and-compliance-operations)
+  - [Business and clinic operations](#business-and-clinic-operations)
   - [Development workflow](#development-workflow)
   - [Interface and productivity](#interface-and-productivity)
 - [Use with other AI tools](#use-with-other-ai-tools)
@@ -235,6 +238,45 @@ is set, print only that: test -n "$X" && echo set.
 
 </details>
 
+### Operations and reliability
+
+For teams that run production systems. The reviews are read-only; anything that would create or delete a resource stops and asks first.
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [slo-keeper](plugins/slo-keeper) | SLIs and SLOs from real traffic, error budgets, multiwindow burn-rate alerts (Prometheus, CloudWatch, Datadog, Grafana), error-budget policy and monthly SLO report | SREs and teams running production services | Skill | Claude Code |
+| [alert-review](plugins/alert-review) | Reviews alert rules and paging routes for noise and gaps: no duration, runbook or owner, duplicates, cause-based pages, flapping, missing inhibition, critical paths with no alert. Ranked findings with file:line and a fix. | On-call engineers and SREs | Agent | Claude Code |
+| [oncall-handoff](plugins/oncall-handoff) | Writes the shift handoff from what happened: do-first actions, open incidents, alerts fired, deploys and rollbacks, PRs merged, config changes, watch items and promises made. UTC, links not pastes, no PHI or secrets. | On-call engineers | Skill | Claude Code |
+| [iac-review](plugins/iac-review) | Reviews an infrastructure-as-code change (and plan or cdk diff output) for security and reliability defects before apply, with ranked findings and fixes | Developers and reviewers of infrastructure code | Agent | Claude Code |
+| [migration-review](plugins/migration-review) | Reviews database migrations for lock-heavy DDL, non-concurrent index builds, one-step constraints, rewrites, unsafe drops and renames, big backfills and missing rollback, on Postgres and MySQL, with a safer rewrite for each finding. | Developers shipping database changes | Agent | Claude Code |
+| [cloud-cost-review](plugins/cloud-cost-review) | Explain a cloud bill read-only: top movers with causes, waste candidates, tag and commitment coverage, savings list with risk | Teams paying a cloud bill | Skill | Claude Code |
+| [restore-drill](plugins/restore-drill) | Backup restore drills: isolated restore, checksum verification, RTO/RPO, teardown and HIPAA/SOC 2 evidence; local Docker rehearsal included. | Operations teams that keep backups | Skill | Claude Code |
+| [domain-health](plugins/domain-health) | Read-only checks on a domain you name: DNS and dangling CNAMEs, CAA, SPF syntax and the 10-lookup limit, DKIM keys, DMARC policy and reporting, TLS chain, expiry and host coverage, and HSTS/CSP/framing/HTTPS-redirect headers. | Anyone who runs a domain, website or email | MCP server + Skill | Claude Code |
+
+Needs: domain-health needs [Node.js](https://nodejs.org/) 18 or later. cloud-cost-review and restore-drill use your own cloud CLI, signed in.
+
+### Security and compliance operations
+
+Working aids for security and compliance work. None of them is an audit, an attestation or legal advice, and none bundles licensed criteria or questionnaire text. Tools that read cloud or identity accounts are read-only and use your own CLI sign-in.
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [access-review](plugins/access-review) | Periodic user access review across GitHub, AWS, Google Workspace and Entra: departed staff, stale accounts, missing MFA, admin sprawl and outside collaborators, written up as a review record and a removal list for a human to approve; read-only, never removes access | IT, security and compliance staff | Skill | Claude Code |
+| [soc2-evidence](plugins/soc2-evidence) | Maps code, IaC, CI and policies to the SOC 2 Trust Services Criteria (2017, revised points of focus 2022) and keeps an evidence checklist with owner, source, date and gap. | Teams preparing for a SOC 2 audit | Skill | Claude Code |
+| [risk-register](plugins/risk-register) | HIPAA security risk analysis and operational risk register in Markdown or CSV: assets, threats, vulnerabilities, 5x5 scoring mapped to SRA Tool levels, controls, residual risk, treatment, owner and review date. Finds and updates an existing register first. A working aid, not legal advice. | Security, compliance and operations leads | Skill | Claude Code |
+| [security-questionnaire](plugins/security-questionnaire) | Drafts customer security questionnaire answers (SIG, CAIQ, custom xlsx/csv/docx) from your policies, code and IaC; every answer cites file:line, unknowns and conflicts go to a human, nothing claimed without evidence; keeps an answer library. | Teams answering customer security reviews | Skill | Claude Code |
+
+### Business and clinic operations
+
+For the people who run the business side: procedures and regulatory files. Synthetic examples only, never patient data.
+
+| Plugin | What it does for you | Who it's for | Type | Works with |
+| --- | --- | --- | --- | --- |
+| [sop-builder](plugins/sop-builder) | SOPs for any team (front desk check-in, prior auth intake, month-end close, onboarding, access requests, release day) in your existing SOP format, with an index that flags overdue reviews | Any team that writes procedures | Skill | Claude Code |
+| [price-transparency](plugins/price-transparency) | Validate hospital price transparency files (CMS template v3.0.0, JSON and CSV tall/wide) and health plan Transparency in Coverage files: required fields, valid values, attestation, version, CMS conditional rules and summary counts; streams large files | Hospitals, health plans and the people who build their files | MCP server + Skill | Claude Code |
+
+Needs: price-transparency needs [Node.js](https://nodejs.org/) 18 or later.
+
 ### Development workflow
 
 | Plugin | What it does for you | Who it's for | Type | Works with |
@@ -243,6 +285,10 @@ is set, print only that: test -n "$X" && echo set.
 | [issue-linked-pr](plugins/issue-linked-pr) | Makes sure every pull request links an issue. A skill finds the right issue (or opens one) and fills in `Closes #N` or `Refs #N`. In repositories you opt in, a check refuses to open a pull request without that link. | Teams with an "every PR links an issue" rule | Skill + Mod | Claude Code; the skill also works in [skill tools](#skills) |
 | [ci-quota-aware](plugins/ci-quota-aware) | When hosted CI (such as GitHub Actions) refuses to run because of billing or quota, Claude stops waiting on it. It runs the same CI steps on your machine and reports exactly what passed. | Developers on repositories with CI | Skill | Claude Code; [skill tools](#skills) |
 | [adr-keeper](plugins/adr-keeper) | Writes and maintains architecture decision records (ADRs) the way your repository already does (MADR, adr-tools, log4brains; MADR 4 if there are none yet): the next free number, the index, status changes that update both records, spike outcomes and links from the pull request and issue. | Teams that record design decisions | Skill | Claude Code |
+| [release-notes](plugins/release-notes) | Release notes and changelog since the last tag, grouped by Conventional Commits or labels; breaking changes with migration steps and security fixes first; customer-facing and internal versions; Keep a Changelog 1.1.0; semver bump suggestion; draft GitHub release, never published without asking. | Developers and release managers | Skill | Claude Code |
+| [dependency-sweep](plugins/dependency-sweep) | Batch dependency upgrades (npm, pnpm, yarn, pip, uv, poetry, composer, go, cargo): group patch and minor together and each major alone, read changelogs, run codemods, verify locally, one PR per group with evidence; replaces stuck Dependabot PRs. | Developers maintaining repositories | Skill | Claude Code |
+| [work-loop](plugins/work-loop) | Background work queue: state file, brief and session cron that reconciles, resumes stalled builders, keeps K active and asks you for decisions; a band shows progress | Developers running long batches of work with Claude | Mod + Skill | Claude Code only |
+| [quiet-merge](plugins/quiet-merge) | Opt-in per repo: arms GitHub auto-merge on your PRs once they are quiet, threads resolved, required checks passing and no hold label; never merges directly unless you turn on mergeWhenReady | Developers who want quiet pull requests to merge on their own | Mod | Claude Code only |
 
 Needs: issue-linked-pr, worktree-subagents and adr-keeper (to link the record from the pull request and issue) use the [GitHub CLI](https://cli.github.com/) (`gh`). worktree-subagents' session-end step needs Node.js. ci-quota-aware needs Docker only for CI jobs that start services such as a database.
 
@@ -319,7 +365,7 @@ Only some parts of these plugins work outside Claude Code. This section lists on
 
 | Part | Works outside Claude Code? |
 | --- | --- |
-| **Mods** (open-choices, phi-guard, secret-safe, destructive-guard, status-band, and the checks in issue-linked-pr and worktree-subagents) | **No.** They use Claude Code's own interface and hooks. |
+| **Mods** (open-choices, phi-guard, secret-safe, destructive-guard, status-band, the band in work-loop, quiet-merge, and the checks in issue-linked-pr and worktree-subagents) | **No.** They use Claude Code's own interface and hooks. |
 | **MCP servers** (fhir-toolkit, terminology) | **Yes**, in any app that supports local MCP servers. Instructions below. |
 | **Skills** (`SKILL.md` files) | **Yes**, in tools that support the Agent Skills format. Instructions below. |
 | **Agent** (hipaa-change-review) | **Partly.** Its instructions are plain Markdown you can use as a prompt. |
