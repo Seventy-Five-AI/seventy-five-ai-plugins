@@ -106,6 +106,17 @@ export function findCreates(cmd: string): Create[] {
   return found
 }
 
+// The shell would expand these before gh reads the file: $VAR, ${VAR}, $env:VAR, %VAR% and a leading ~.
+const VAR_RE = /\$[Ee][Nn][Vv]:(\w+)|\$\{(\w+)\}|\$(\w+)|%(\w+)%/g
+
+// The path with its variables filled in from vars (names matched case-insensitively, as Windows does); an unset one stays as written.
+export function expandPath(path: string, vars: Record<string, string | undefined>) {
+  const home = vars.HOME ?? vars.USERPROFILE
+  const get = (n: string) => vars[n] ?? Object.entries(vars).find(([k]) => k.toUpperCase() === n.toUpperCase())?.[1]
+  const out = path.replace(VAR_RE, (all, a, b, c, d) => get(a ?? b ?? c ?? d) ?? all)
+  return home && /^~([\/\\]|$)/.test(out) ? home + out.slice(1) : out
+}
+
 // owner/repo from a git remote URL (https or ssh), lower-cased.
 export function repoFromRemote(url: string) {
   const m = url.trim().match(/[/:]([\w.-]+)\/([\w.-]+?)(\.git)?\/?$/)

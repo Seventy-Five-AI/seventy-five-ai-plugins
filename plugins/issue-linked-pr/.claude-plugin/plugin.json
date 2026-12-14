@@ -1,6 +1,6 @@
 {
   "name": "issue-linked-pr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Every pull request links an issue: a skill that finds or opens the issue and fills Closes/Refs from the PR template, and a hook that refuses gh pr create without an issue link in repos that opt in",
   "author": { "name": "Seventy-Five AI" },
   "license": "MIT",

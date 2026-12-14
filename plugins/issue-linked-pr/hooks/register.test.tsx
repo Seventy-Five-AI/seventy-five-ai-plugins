@@ -1,6 +1,6 @@
-import { expect, test } from 'claude-code/testing'
+import { expect, mock, test } from 'claude-code/testing'
 
-import { findCreates, hasIssueLink, optedIn, repoFromRemote } from './detect'
+import { expandPath, findCreates, hasIssueLink, optedIn, repoFromRemote } from './detect'
 
 test('issue links are recognised', () => {
   for (const ok of ['Closes #12', 'fixes #3', 'Resolved: #9', 'Refs #44', 'Part of #7', 'closes acme/app#5', 'Fixes https://github.com/acme/app/issues/8', 'Summary\n\nCloses #1\n'])
@@ -21,6 +21,18 @@ test('gh pr create is found with its body source', () => {
   expect(findCreates("gh pr create --body @'\nRefs #3\n'@")[0]?.body).toContain('Refs #3')
   for (const none of ['echo "gh pr create --body x"', 'gh pr list', 'git commit -m "gh pr create"', 'gh issue create --body x'])
     expect([none, findCreates(none)]).toEqual([none, []])
+})
+
+test('a body-file path expands the variables the shell would', () => {
+  const vars = { TEMP: '/tmp/x', HOME: '/home/t', USERPROFILE: 'C:\\Users\\t' }
+  expect(expandPath('$TEMP/pr-body.md', vars)).toBe('/tmp/x/pr-body.md')
+  expect(expandPath('${TEMP}/pr.md', vars)).toBe('/tmp/x/pr.md')
+  expect(expandPath('$env:TEMP\\pr.md', vars)).toBe('/tmp/x\\pr.md')
+  expect(expandPath('%TEMP%\\pr.md', vars)).toBe('/tmp/x\\pr.md')
+  expect(expandPath('~/pr.md', vars)).toBe('/home/t/pr.md')
+  expect(expandPath('~\\pr.md', { USERPROFILE: 'C:\\Users\\t' })).toBe('C:\\Users\\t\\pr.md')
+  expect(expandPath('a~b/$NOPE/pr.md', vars)).toBe('a~b/$NOPE/pr.md')
+  expect(expandPath('%temp%/pr.md', vars)).toBe('/tmp/x/pr.md')
 })
 
 test('repo names and opt-in', () => {
@@ -52,6 +64,33 @@ test('in an opted-in repo, a PR without an issue link is refused', { options: { 
   await $.tool.call({ tool: 'Bash', command: "gh pr create --body-file - <<'EOF'\nRefs #3\nEOF" })
   await $.tool.call({ tool: 'Bash', command: 'git status' })
   expect(ran.length).toBe(3)
+})
+
+test('a --body-file path with a variable is read after expanding it', { options: { repos: 'acme/app' } }, async ($, on) => {
+  const ran: string[] = []
+  on('tool.call', (_, e) => {
+    ran.push(e.tool === 'Bash' ? e.command : e.tool)
+    return { result: {} }
+  })
+  on('process.run', () => ({ value: { exitCode: 0, stdout: 'git@github.com:acme/app.git\n', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }))
+  mock.env(on, { TEMP: '/tmp/s', HOME: '/home/t' })
+  const files: Record<string, string> = { '/tmp/s/pr-body.md': 'Summary\n\nCloses #31\n', '/home/t/nolink.md': 'no link here' }
+  on('fs.read', (_, e) => {
+    // The engine resolves the path against the session's drive on Windows.
+    const path = e.path.replace(/\\/g, '/')
+    const text = Object.entries(files).find(([k]) => path.endsWith(k))?.[1]
+    if (text === undefined) throw new Error(`read ${e.path} failed: ENOENT`)
+    return { value: text }
+  })
+
+  await $.tool.call({ tool: 'Bash', command: 'gh pr create --title x --body-file "$TEMP/pr-body.md"' })
+  await $.tool.call({ tool: 'Bash', command: 'gh pr create --title x --body-file ${TEMP}/pr-body.md' })
+  expect(ran.length).toBe(2)
+  expect((await $.tool.call({ tool: 'Bash', command: 'gh pr create --body-file ~/nolink.md' })).deny).toContain('links no issue')
+  const missing = (await $.tool.call({ tool: 'Bash', command: 'gh pr create --body-file "$TEMP/gone.md"' })).deny
+  expect(missing).toContain('$TEMP/gone.md (read as /tmp/s/gone.md) could not be read')
+  expect(missing).toContain('literal absolute path')
+  expect(ran.length).toBe(2)
 })
 
 test('other repos and the default config pass untouched', { options: { repos: 'acme/app' } }, async ($, on) => {

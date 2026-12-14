@@ -1,6 +1,6 @@
 import type { EngineInterface, Register } from 'claude-code'
 
-import { findCreates, hasIssueLink, optedIn, repoFromRemote } from './detect'
+import { expandPath, findCreates, hasIssueLink, optedIn, repoFromRemote } from './detect'
 
 const HOW =
   'Every pull request in this repo links a GitHub issue. Find the issue this work belongs to (gh issue list --search "<words>" --state open, epics and tracking issues included); ' +
@@ -35,17 +35,33 @@ export const register: Register = (on, options) => {
     for (const c of creates) {
       if (!optedIn(repos, await repoOf($, c.repo))) continue
       let body = c.body
-      if (c.bodyFile === '-') body = e.command // a heredoc or pipe on the same line
-      else if (c.bodyFile) body = await $.fs.read(c.bodyFile).then(String, () => undefined)
+      let file = c.bodyFile
+      if (file === '-') body = e.command // a heredoc or pipe on the same line
+      else if (file) {
+        // $.env.get takes literal names only, so these are the variables a path can use.
+        const vars = {
+          HOME: await $.env.get('HOME'),
+          USERPROFILE: await $.env.get('USERPROFILE'),
+          TEMP: await $.env.get('TEMP'),
+          TMP: await $.env.get('TMP'),
+          TMPDIR: await $.env.get('TMPDIR'),
+          RUNNER_TEMP: await $.env.get('RUNNER_TEMP'),
+          APPDATA: await $.env.get('APPDATA'),
+          LOCALAPPDATA: await $.env.get('LOCALAPPDATA'),
+        }
+        file = expandPath(file, vars)
+        body = await $.fs.read(file).then(String, () => undefined)
+      }
       if (body === undefined) {
         const why = c.fill
           ? '--fill takes the body from commit messages, which this check cannot see'
           : c.web
             ? '--web writes the body in the browser, which this check cannot see'
-            : c.bodyFile
-              ? `the body file ${c.bodyFile} could not be read`
+            : file
+              ? `the body file ${file === c.bodyFile ? file : `${c.bodyFile} (read as ${file})`} could not be read. Pass --body-file a literal absolute path, or the body with --body`
               : 'it has no --body or --body-file'
-        return { deny: `issue-linked-pr: gh pr create was refused: ${why}. Pass the body with --body or --body-file. ${HOW}` }
+        const fix = file ? '' : ' Pass the body with --body or --body-file.'
+        return { deny: `issue-linked-pr: gh pr create was refused: ${why}.${fix} ${HOW}` }
       }
       if (!hasIssueLink(body)) return { deny: `issue-linked-pr: gh pr create was refused: its body links no issue. ${HOW}` }
     }
